@@ -5052,8 +5052,11 @@ public static unsafe partial class parasolid
     public const PK_CLASS_t PK_CLASS_group = 6005;
     public const PK_HAND_t PK_HAND_left_c = 32760;
     public const PK_HAND_t PK_HAND_right_c = 32761;
-    public static readonly PK_LOGICAL_t PK_LOGICAL_false = 0;
-    public static readonly PK_LOGICAL_t PK_LOGICAL_true = 1;
+    // Avoid the implicit int conversion here: that operator refers back to
+    // these fields while the type initializer is running, which would make
+    // PK_LOGICAL_true observe the default zero value.
+    public static readonly PK_LOGICAL_t PK_LOGICAL_false = new PK_LOGICAL_t((byte)0);
+    public static readonly PK_LOGICAL_t PK_LOGICAL_true = new PK_LOGICAL_t((byte)1);
     [DllImport("pskernel", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi, EntryPoint = "PK_ATTDEF_ask")]
     public unsafe static extern PK_ERROR_code_t PK_ATTDEF_ask(PK_ATTDEF_t attdef, PK_ATTDEF_sf_t* attsf);
     [DllImport("pskernel", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi, EntryPoint = "PK_ATTDEF_ask_2")]
