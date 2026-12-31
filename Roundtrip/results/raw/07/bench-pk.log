@@ -1,0 +1,9 @@
+PK 38.0.150
+{"phase":"read","ms":167.8619,"cpu":165.15803,"rss":84940,"heap":784848,"allocated":718192,"arena":262144}
+{"phase":"write","ms":34.2859,"cpu":34.29248999999999,"rss":88092,"heap":1421200,"allocated":507176,"arena":262144}
+{"phase":"read","ms":9.9576,"cpu":16.28188800000001,"rss":88796,"heap":1871952,"allocated":449184,"arena":262144}
+{"phase":"write","ms":3.9509,"cpu":3.9525370000000066,"rss":89224,"heap":2363512,"allocated":488136,"arena":262144}
+{"phase":"read","ms":20.8049,"cpu":27.209288999999956,"rss":90432,"heap":2814040,"allocated":449184,"arena":262144}
+{"phase":"write","ms":4.0468,"cpu":4.0485969999999725,"rss":90964,"heap":3303760,"allocated":488136,"arena":262144}
+{"phase":"read","ms":9.3106,"cpu":15.385381999999993,"rss":91420,"heap":3756240,"allocated":449184,"arena":262144}
+{"phase":"write","ms":3.8934,"cpu":3.895290999999986,"rss":91844,"heap":4239432,"allocated":488136,"arena":262144}

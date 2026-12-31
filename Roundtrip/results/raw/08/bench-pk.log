@@ -1,0 +1,1253 @@
+PK 38.0.150
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+13823x16
+Body 23541 initial PK_BODY_check 16 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+13823x8
+Body 31727 initial PK_BODY_check 8 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #85906 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85908 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+Vertex #85907 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85908 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85909 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+13823x2
+Body 99183 initial PK_BODY_check 2 faults, first state 13823
+PK_EDGE_repair 2 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88187 gap 2.6734950250099496E-08 precision 3.6734950250099496E-08
+Vertex #88261 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88289 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88261 gap 5.483815382007738E-08 precision 6.483815382007738E-08
+Vertex #88260 gap 1.2956917119601785E-08 precision 2.2956917119601785E-08
+Vertex #88289 gap 6.594903174805451E-08 precision 7.594903174805451E-08
+Vertex #88288 gap 3.0841107031170246E-08 precision 4.084110703117025E-08
+13823x26
+Body 123491 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88351 gap 1.8279402823204117E-08 precision 2.8279402823204118E-08
+Vertex #88379 gap 2.1983753167614838E-08 precision 3.198375316761484E-08
+Vertex #88351 gap 5.4838153819710136E-08 precision 6.483815381971014E-08
+Vertex #88350 gap 1.2956917119630589E-08 precision 2.2956917119630588E-08
+Vertex #88379 gap 6.594903196958303E-08 precision 7.594903196958303E-08
+Vertex #88378 gap 3.084110702518837E-08 precision 4.084110702518837E-08
+13823x26
+Body 124654 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88441 gap 1.827940282320372E-08 precision 2.827940282320372E-08
+Vertex #88469 gap 2.198375316760655E-08 precision 3.1983753167606546E-08
+Vertex #88441 gap 5.483815381995085E-08 precision 6.483815381995086E-08
+Vertex #88440 gap 1.2956917120038819E-08 precision 2.2956917120038818E-08
+Vertex #88469 gap 6.594903196937455E-08 precision 7.594903196937454E-08
+Vertex #88468 gap 3.084110702509751E-08 precision 4.084110702509751E-08
+13823x26
+Body 125817 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88531 gap 1.8279402823202076E-08 precision 2.8279402823202076E-08
+Vertex #88559 gap 2.1983753167607224E-08 precision 3.198375316760722E-08
+Vertex #88531 gap 5.483815382197947E-08 precision 6.483815382197947E-08
+Vertex #88530 gap 1.2956917073930548E-08 precision 2.2956917073930546E-08
+Vertex #88559 gap 6.594903194386643E-08 precision 7.594903194386642E-08
+Vertex #88558 gap 3.084110699469534E-08 precision 4.084110699469534E-08
+13823x26
+Body 126980 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88621 gap 1.8279402822686845E-08 precision 2.8279402822686845E-08
+Vertex #88649 gap 2.19837531676079E-08 precision 3.1983753167607896E-08
+Vertex #88621 gap 5.483815382112876E-08 precision 6.483815382112876E-08
+Vertex #88620 gap 1.295691707341918E-08 precision 2.295691707341918E-08
+Vertex #88649 gap 6.594903194378632E-08 precision 7.594903194378631E-08
+Vertex #88648 gap 3.084110699426311E-08 precision 4.0841106994263105E-08
+13823x26
+Body 128143 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88711 gap 1.8279402822686944E-08 precision 2.8279402822686944E-08
+Vertex #88739 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88711 gap 5.483815381987627E-08 precision 6.483815381987626E-08
+Vertex #88710 gap 1.2956917119843219E-08 precision 2.295691711984322E-08
+Vertex #88739 gap 6.594903196949985E-08 precision 7.594903196949985E-08
+Vertex #88738 gap 3.0841107025097814E-08 precision 4.084110702509782E-08
+13823x26
+Body 129306 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88801 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88829 gap 2.198375316760597E-08 precision 3.198375316760597E-08
+Vertex #88801 gap 5.4838153820019965E-08 precision 6.483815382001997E-08
+Vertex #88800 gap 1.2956917119998413E-08 precision 2.295691711999841E-08
+Vertex #88829 gap 6.594903174819485E-08 precision 7.594903174819485E-08
+Vertex #88828 gap 3.0841107025272144E-08 precision 4.084110702527215E-08
+13823x26
+Body 130469 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88891 gap 1.827940282323284E-08 precision 2.827940282323284E-08
+Vertex #88919 gap 2.1983753143536666E-08 precision 3.198375314353666E-08
+Vertex #88891 gap 5.483815382145576E-08 precision 6.483815382145576E-08
+Vertex #88890 gap 1.2956917103449068E-08 precision 2.295691710344907E-08
+Vertex #88919 gap 6.594903194746764E-08 precision 7.594903194746764E-08
+Vertex #88918 gap 3.084110702527235E-08 precision 4.0841107025272346E-08
+13823x26
+Body 131633 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #89696 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #89847 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92903 gap 1.2265949810757117E-07 precision 1.3265949810757118E-07
+Vertex #92903 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92913 gap 1.2265949810665433E-07 precision 1.3265949810665434E-07
+Vertex #92913 gap 1.4906720234928636E-07 precision 1.5906720234928637E-07
+13804x4
+Body 140752 initial PK_BODY_check 4 faults, first state 13804
+Endpoint #92913 intersection distance 5.453644534455916E-07, precision 5.553644534455917E-07
+Endpoint #92903 intersection distance 5.453644534467915E-07, precision 5.553644534467915E-07
+Endpoint #89847 intersection distance 5.600095366725483E-07, precision 5.700095366725483E-07
+Endpoint #89696 intersection distance 5.600095366724265E-07, precision 5.700095366724265E-07
+Endpoint recheck 0
+{"phase":"read","ms":2848.9159,"cpu":4499.941209,"rss":278524,"heap":44193088,"allocated":82670080,"arena":25952256}
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003163261E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585297418E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442677693E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223836005366E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178551582E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176146168E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864488909E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408955057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142510177E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619950621387E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732569037E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846495147483E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003155999E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585175313E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427519473E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835819121E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864096822E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408708057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425467858E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620259499013E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147346363245E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846361984313E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030797975E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024054167E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358538432E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442712308E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358631675E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176163219E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864625357E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408882427E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142556777E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162006597184E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814729582586E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846473764776E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003143724E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902396865E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585209598E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427470147E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835737887E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761545287E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864399516E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.217442140856097E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425293485E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619943787014E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338146936400415E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846339964957E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031411524E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024020078E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358505321E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427139036E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784904037E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761092072E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864218371E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408533684E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425321914E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161997800002E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814694680169E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684636801326E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030807927E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023962363E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358510674E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427104748E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835836038E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761301077E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864248169E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408923716E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425187682E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162001902777E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147318999976E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684646984891E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031331043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023476478E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358543456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427245183E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358936495E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178491043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864292865E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425320772E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620036601476E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732459298E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846520764377E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031458237E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023302105E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585312456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442705122E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864640256E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425614947E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161995846075E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814733590864E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684655273187E-10 edge precision 5E-09
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 2.168404344971009E-19 edge precision 5.556713097906312E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.555235641552031E-07
+Curve fit 24901 deviation 4.355825238257497E-19 edge precision 5.555235641549185E-07
+Curve fit 24901 deviation 6.517906145587457E-19 edge precision 5.55671309791241E-07
+Curve fit 24901 deviation 4.503029819097855E-19 edge precision 5.555235641582117E-07
+Curve fit 24901 deviation 2.2351400383409363E-19 edge precision 5.555235641545119E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.556713097914037E-07
+Curve fit 24901 deviation 4.336808689942018E-19 edge precision 5.556713097907938E-07
+Curve fit 24901 deviation 4.97419434640769E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910268374585E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.966517828191045E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.2969102668844754E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.658513917048228E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910267561351E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+{"phase":"write","ms":926.4023,"cpu":1203.6584380000004,"rss":295800,"heap":90088648,"allocated":110415088,"arena":25690112}
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+13823x16
+Body 202779 initial PK_BODY_check 16 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+13823x8
+Body 210965 initial PK_BODY_check 8 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #85906 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85908 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+Vertex #85907 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85908 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85909 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+13823x2
+Body 278421 initial PK_BODY_check 2 faults, first state 13823
+PK_EDGE_repair 2 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88187 gap 2.6734950250099496E-08 precision 3.6734950250099496E-08
+Vertex #88261 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88289 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88261 gap 5.483815382007738E-08 precision 6.483815382007738E-08
+Vertex #88260 gap 1.2956917119601785E-08 precision 2.2956917119601785E-08
+Vertex #88289 gap 6.594903174805451E-08 precision 7.594903174805451E-08
+Vertex #88288 gap 3.0841107031170246E-08 precision 4.084110703117025E-08
+13823x26
+Body 302729 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88351 gap 1.8279402823204117E-08 precision 2.8279402823204118E-08
+Vertex #88379 gap 2.1983753167614838E-08 precision 3.198375316761484E-08
+Vertex #88351 gap 5.4838153819710136E-08 precision 6.483815381971014E-08
+Vertex #88350 gap 1.2956917119630589E-08 precision 2.2956917119630588E-08
+Vertex #88379 gap 6.594903196958303E-08 precision 7.594903196958303E-08
+Vertex #88378 gap 3.084110702518837E-08 precision 4.084110702518837E-08
+13823x26
+Body 303891 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88441 gap 1.827940282320372E-08 precision 2.827940282320372E-08
+Vertex #88469 gap 2.198375316760655E-08 precision 3.1983753167606546E-08
+Vertex #88441 gap 5.483815381995085E-08 precision 6.483815381995086E-08
+Vertex #88440 gap 1.2956917120038819E-08 precision 2.2956917120038818E-08
+Vertex #88469 gap 6.594903196937455E-08 precision 7.594903196937454E-08
+Vertex #88468 gap 3.084110702509751E-08 precision 4.084110702509751E-08
+13823x26
+Body 305054 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88531 gap 1.8279402823202076E-08 precision 2.8279402823202076E-08
+Vertex #88559 gap 2.1983753167607224E-08 precision 3.198375316760722E-08
+Vertex #88531 gap 5.483815382197947E-08 precision 6.483815382197947E-08
+Vertex #88530 gap 1.2956917073930548E-08 precision 2.2956917073930546E-08
+Vertex #88559 gap 6.594903194386643E-08 precision 7.594903194386642E-08
+Vertex #88558 gap 3.084110699469534E-08 precision 4.084110699469534E-08
+13823x26
+Body 306217 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88621 gap 1.8279402822686845E-08 precision 2.8279402822686845E-08
+Vertex #88649 gap 2.19837531676079E-08 precision 3.1983753167607896E-08
+Vertex #88621 gap 5.483815382112876E-08 precision 6.483815382112876E-08
+Vertex #88620 gap 1.295691707341918E-08 precision 2.295691707341918E-08
+Vertex #88649 gap 6.594903194378632E-08 precision 7.594903194378631E-08
+Vertex #88648 gap 3.084110699426311E-08 precision 4.0841106994263105E-08
+13823x26
+Body 307379 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88711 gap 1.8279402822686944E-08 precision 2.8279402822686944E-08
+Vertex #88739 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88711 gap 5.483815381987627E-08 precision 6.483815381987626E-08
+Vertex #88710 gap 1.2956917119843219E-08 precision 2.295691711984322E-08
+Vertex #88739 gap 6.594903196949985E-08 precision 7.594903196949985E-08
+Vertex #88738 gap 3.0841107025097814E-08 precision 4.084110702509782E-08
+13823x26
+Body 308541 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88801 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88829 gap 2.198375316760597E-08 precision 3.198375316760597E-08
+Vertex #88801 gap 5.4838153820019965E-08 precision 6.483815382001997E-08
+Vertex #88800 gap 1.2956917119998413E-08 precision 2.295691711999841E-08
+Vertex #88829 gap 6.594903174819485E-08 precision 7.594903174819485E-08
+Vertex #88828 gap 3.0841107025272144E-08 precision 4.084110702527215E-08
+13823x26
+Body 309703 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88891 gap 1.827940282323284E-08 precision 2.827940282323284E-08
+Vertex #88919 gap 2.1983753143536666E-08 precision 3.198375314353666E-08
+Vertex #88891 gap 5.483815382145576E-08 precision 6.483815382145576E-08
+Vertex #88890 gap 1.2956917103449068E-08 precision 2.295691710344907E-08
+Vertex #88919 gap 6.594903194746764E-08 precision 7.594903194746764E-08
+Vertex #88918 gap 3.084110702527235E-08 precision 4.0841107025272346E-08
+13823x26
+Body 310866 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #89696 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #89847 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92903 gap 1.2265949810757117E-07 precision 1.3265949810757118E-07
+Vertex #92903 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92913 gap 1.2265949810665433E-07 precision 1.3265949810665434E-07
+Vertex #92913 gap 1.4906720234928636E-07 precision 1.5906720234928637E-07
+13804x4
+Body 319984 initial PK_BODY_check 4 faults, first state 13804
+Endpoint #92913 intersection distance 5.453644534455916E-07, precision 5.553644534455917E-07
+Endpoint #92903 intersection distance 5.453644534467915E-07, precision 5.553644534467915E-07
+Endpoint #89847 intersection distance 5.600095366725483E-07, precision 5.700095366725483E-07
+Endpoint #89696 intersection distance 5.600095366724265E-07, precision 5.700095366724265E-07
+Endpoint recheck 0
+{"phase":"read","ms":1999.7506,"cpu":4773.092720000001,"rss":389132,"heap":46416544,"allocated":73984008,"arena":25952256}
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003163261E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585297418E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442677693E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223836005366E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178551582E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176146168E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864488909E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408955057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425156342E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619950621387E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732569037E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846495147483E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003155999E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585175313E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427519473E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835819121E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864096822E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408708057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425467858E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620259499013E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147346363245E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846361984313E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030797975E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024054167E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358538432E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442712308E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358631675E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176163219E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864625357E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408882427E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142556777E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162006597184E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814729582586E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846473764776E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003143724E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902396865E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585209598E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427470147E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835737887E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651785256575E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761545287E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864399516E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.217442140856097E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425293485E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619943787014E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338146936400415E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846339964957E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031411524E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024020078E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358505321E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427139036E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784908326E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761092072E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864218371E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408533684E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142531763E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161997800002E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814694680169E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684636801326E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030807927E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023962363E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358510674E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427104748E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835836038E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761301077E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864248169E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408923716E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425187682E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162001902777E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147318999976E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684646984891E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031331043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023476478E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358543456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427245183E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358936495E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178491043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864292865E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425293485E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620036601476E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732459298E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846520764377E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031458237E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023302105E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585312456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442705122E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864640256E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425642234E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161995846075E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814733590864E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684655273187E-10 edge precision 5E-09
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 2.168404344971009E-19 edge precision 5.556713097906312E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.555235641552031E-07
+Curve fit 24901 deviation 4.355825238257497E-19 edge precision 5.555235641549185E-07
+Curve fit 24901 deviation 6.517906145587457E-19 edge precision 5.55671309791241E-07
+Curve fit 24901 deviation 4.503029819097855E-19 edge precision 5.555235641582117E-07
+Curve fit 24901 deviation 2.2351400383409363E-19 edge precision 5.555235641545119E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.556713097914037E-07
+Curve fit 24901 deviation 4.336808689942018E-19 edge precision 5.556713097907938E-07
+Curve fit 24901 deviation 4.97419434640769E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910268374585E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.966517828191045E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.2969102668844754E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.658513917048228E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910267561351E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+{"phase":"write","ms":331.8255,"cpu":490.069442,"rss":389132,"heap":91426080,"allocated":106183664,"arena":25690112}
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+13823x16
+Body 382011 initial PK_BODY_check 16 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+13823x8
+Body 390197 initial PK_BODY_check 8 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #85906 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85908 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+Vertex #85907 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85908 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85909 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+13823x2
+Body 457653 initial PK_BODY_check 2 faults, first state 13823
+PK_EDGE_repair 2 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88187 gap 2.6734950250099496E-08 precision 3.6734950250099496E-08
+Vertex #88261 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88289 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88261 gap 5.483815382007738E-08 precision 6.483815382007738E-08
+Vertex #88260 gap 1.2956917119601785E-08 precision 2.2956917119601785E-08
+Vertex #88289 gap 6.594903174805451E-08 precision 7.594903174805451E-08
+Vertex #88288 gap 3.0841107031170246E-08 precision 4.084110703117025E-08
+13823x26
+Body 481961 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88351 gap 1.8279402823204117E-08 precision 2.8279402823204118E-08
+Vertex #88379 gap 2.1983753167614838E-08 precision 3.198375316761484E-08
+Vertex #88351 gap 5.4838153819710136E-08 precision 6.483815381971014E-08
+Vertex #88350 gap 1.2956917119630589E-08 precision 2.2956917119630588E-08
+Vertex #88379 gap 6.594903196958303E-08 precision 7.594903196958303E-08
+Vertex #88378 gap 3.084110702518837E-08 precision 4.084110702518837E-08
+13823x26
+Body 483123 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88441 gap 1.827940282320372E-08 precision 2.827940282320372E-08
+Vertex #88469 gap 2.198375316760655E-08 precision 3.1983753167606546E-08
+Vertex #88441 gap 5.483815381995085E-08 precision 6.483815381995086E-08
+Vertex #88440 gap 1.2956917120038819E-08 precision 2.2956917120038818E-08
+Vertex #88469 gap 6.594903196937455E-08 precision 7.594903196937454E-08
+Vertex #88468 gap 3.084110702509751E-08 precision 4.084110702509751E-08
+13823x26
+Body 484285 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88531 gap 1.8279402823202076E-08 precision 2.8279402823202076E-08
+Vertex #88559 gap 2.1983753167607224E-08 precision 3.198375316760722E-08
+Vertex #88531 gap 5.483815382197947E-08 precision 6.483815382197947E-08
+Vertex #88530 gap 1.2956917073930548E-08 precision 2.2956917073930546E-08
+Vertex #88559 gap 6.594903194386643E-08 precision 7.594903194386642E-08
+Vertex #88558 gap 3.084110699469534E-08 precision 4.084110699469534E-08
+13823x26
+Body 485448 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88621 gap 1.8279402822686845E-08 precision 2.8279402822686845E-08
+Vertex #88649 gap 2.19837531676079E-08 precision 3.1983753167607896E-08
+Vertex #88621 gap 5.483815382112876E-08 precision 6.483815382112876E-08
+Vertex #88620 gap 1.295691707341918E-08 precision 2.295691707341918E-08
+Vertex #88649 gap 6.594903194378632E-08 precision 7.594903194378631E-08
+Vertex #88648 gap 3.084110699426311E-08 precision 4.0841106994263105E-08
+13823x26
+Body 486611 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88711 gap 1.8279402822686944E-08 precision 2.8279402822686944E-08
+Vertex #88739 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88711 gap 5.483815381987627E-08 precision 6.483815381987626E-08
+Vertex #88710 gap 1.2956917119843219E-08 precision 2.295691711984322E-08
+Vertex #88739 gap 6.594903196949985E-08 precision 7.594903196949985E-08
+Vertex #88738 gap 3.0841107025097814E-08 precision 4.084110702509782E-08
+13823x26
+Body 487774 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88801 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88829 gap 2.198375316760597E-08 precision 3.198375316760597E-08
+Vertex #88801 gap 5.4838153820019965E-08 precision 6.483815382001997E-08
+Vertex #88800 gap 1.2956917119998413E-08 precision 2.295691711999841E-08
+Vertex #88829 gap 6.594903174819485E-08 precision 7.594903174819485E-08
+Vertex #88828 gap 3.0841107025272144E-08 precision 4.084110702527215E-08
+13823x26
+Body 488937 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88891 gap 1.827940282323284E-08 precision 2.827940282323284E-08
+Vertex #88919 gap 2.1983753143536666E-08 precision 3.198375314353666E-08
+Vertex #88891 gap 5.483815382145576E-08 precision 6.483815382145576E-08
+Vertex #88890 gap 1.2956917103449068E-08 precision 2.295691710344907E-08
+Vertex #88919 gap 6.594903194746764E-08 precision 7.594903194746764E-08
+Vertex #88918 gap 3.084110702527235E-08 precision 4.0841107025272346E-08
+13823x26
+Body 490100 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #89696 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #89847 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92903 gap 1.2265949810757117E-07 precision 1.3265949810757118E-07
+Vertex #92903 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92913 gap 1.2265949810665433E-07 precision 1.3265949810665434E-07
+Vertex #92913 gap 1.4906720234928636E-07 precision 1.5906720234928637E-07
+13804x4
+Body 499220 initial PK_BODY_check 4 faults, first state 13804
+Endpoint #92913 intersection distance 5.453644534455916E-07, precision 5.553644534455917E-07
+Endpoint #92903 intersection distance 5.453644534467915E-07, precision 5.553644534467915E-07
+Endpoint #89847 intersection distance 5.600095366725483E-07, precision 5.700095366725483E-07
+Endpoint #89696 intersection distance 5.600095366724265E-07, precision 5.700095366724265E-07
+Endpoint recheck 0
+{"phase":"read","ms":1897.2784,"cpu":3801.503912,"rss":389132,"heap":42111672,"allocated":73993328,"arena":25952256}
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003163261E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585297418E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442677693E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223836005366E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178551582E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176146168E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864488909E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408955057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142510177E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619950621387E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732569037E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846495147483E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003155999E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585175313E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427519473E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835819121E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864096822E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408708057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425577717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620259499013E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147346363245E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846361984313E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030797975E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024054167E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358538432E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442712308E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358631675E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176163219E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864625357E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408882427E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425283542E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162006597184E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814729582586E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846473764776E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003143724E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902396865E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585209598E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427470147E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835737887E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761545287E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864399516E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.217442140856097E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425293485E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619943787014E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338146936400415E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846339964957E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031411524E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024020078E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358505321E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427139036E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784904037E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761092072E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864218371E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408533684E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425321914E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161997800002E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814694680169E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684636801326E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030807927E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023962363E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358510674E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427104748E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835836038E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761301077E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864248169E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408923716E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425119112E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162001902777E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147318999976E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684646984891E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031331043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023476478E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358543456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427245183E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358936495E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178491043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864292865E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425320772E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620036601476E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732459298E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846520764377E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031458237E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023302105E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585312456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442705122E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864640256E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425614947E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161995846075E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814733590864E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684655273187E-10 edge precision 5E-09
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 2.168404344971009E-19 edge precision 5.556713097906312E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.555235641552031E-07
+Curve fit 24901 deviation 4.355825238257497E-19 edge precision 5.555235641549185E-07
+Curve fit 24901 deviation 6.517906145587457E-19 edge precision 5.55671309791241E-07
+Curve fit 24901 deviation 4.503029819097855E-19 edge precision 5.555235641582117E-07
+Curve fit 24901 deviation 2.2351400383409363E-19 edge precision 5.555235641545119E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.556713097914037E-07
+Curve fit 24901 deviation 4.336808689942018E-19 edge precision 5.556713097907938E-07
+Curve fit 24901 deviation 4.97419434640769E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910268374585E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.966517828191045E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.2969102668844754E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.658513917048228E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910267561351E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+{"phase":"write","ms":337.1044,"cpu":439.3258500000011,"rss":389132,"heap":133761736,"allocated":106179952,"arena":25690112}
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+13823x16
+Body 561247 initial PK_BODY_check 16 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+13823x8
+Body 569433 initial PK_BODY_check 8 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #85906 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85908 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+Vertex #85907 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85908 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85909 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+13823x2
+Body 636889 initial PK_BODY_check 2 faults, first state 13823
+PK_EDGE_repair 2 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88187 gap 2.6734950250099496E-08 precision 3.6734950250099496E-08
+Vertex #88261 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88289 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88261 gap 5.483815382007738E-08 precision 6.483815382007738E-08
+Vertex #88260 gap 1.2956917119601785E-08 precision 2.2956917119601785E-08
+Vertex #88289 gap 6.594903174805451E-08 precision 7.594903174805451E-08
+Vertex #88288 gap 3.0841107031170246E-08 precision 4.084110703117025E-08
+13823x26
+Body 661197 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88351 gap 1.8279402823204117E-08 precision 2.8279402823204118E-08
+Vertex #88379 gap 2.1983753167614838E-08 precision 3.198375316761484E-08
+Vertex #88351 gap 5.4838153819710136E-08 precision 6.483815381971014E-08
+Vertex #88350 gap 1.2956917119630589E-08 precision 2.2956917119630588E-08
+Vertex #88379 gap 6.594903196958303E-08 precision 7.594903196958303E-08
+Vertex #88378 gap 3.084110702518837E-08 precision 4.084110702518837E-08
+13823x26
+Body 662359 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88441 gap 1.827940282320372E-08 precision 2.827940282320372E-08
+Vertex #88469 gap 2.198375316760655E-08 precision 3.1983753167606546E-08
+Vertex #88441 gap 5.483815381995085E-08 precision 6.483815381995086E-08
+Vertex #88440 gap 1.2956917120038819E-08 precision 2.2956917120038818E-08
+Vertex #88469 gap 6.594903196937455E-08 precision 7.594903196937454E-08
+Vertex #88468 gap 3.084110702509751E-08 precision 4.084110702509751E-08
+13823x26
+Body 663522 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88531 gap 1.8279402823202076E-08 precision 2.8279402823202076E-08
+Vertex #88559 gap 2.1983753167607224E-08 precision 3.198375316760722E-08
+Vertex #88531 gap 5.483815382197947E-08 precision 6.483815382197947E-08
+Vertex #88530 gap 1.2956917073930548E-08 precision 2.2956917073930546E-08
+Vertex #88559 gap 6.594903194386643E-08 precision 7.594903194386642E-08
+Vertex #88558 gap 3.084110699469534E-08 precision 4.084110699469534E-08
+13823x26
+Body 664685 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88621 gap 1.8279402822686845E-08 precision 2.8279402822686845E-08
+Vertex #88649 gap 2.19837531676079E-08 precision 3.1983753167607896E-08
+Vertex #88621 gap 5.483815382112876E-08 precision 6.483815382112876E-08
+Vertex #88620 gap 1.295691707341918E-08 precision 2.295691707341918E-08
+Vertex #88649 gap 6.594903194378632E-08 precision 7.594903194378631E-08
+Vertex #88648 gap 3.084110699426311E-08 precision 4.0841106994263105E-08
+13823x26
+Body 665847 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88711 gap 1.8279402822686944E-08 precision 2.8279402822686944E-08
+Vertex #88739 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88711 gap 5.483815381987627E-08 precision 6.483815381987626E-08
+Vertex #88710 gap 1.2956917119843219E-08 precision 2.295691711984322E-08
+Vertex #88739 gap 6.594903196949985E-08 precision 7.594903196949985E-08
+Vertex #88738 gap 3.0841107025097814E-08 precision 4.084110702509782E-08
+13823x26
+Body 667010 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88801 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88829 gap 2.198375316760597E-08 precision 3.198375316760597E-08
+Vertex #88801 gap 5.4838153820019965E-08 precision 6.483815382001997E-08
+Vertex #88800 gap 1.2956917119998413E-08 precision 2.295691711999841E-08
+Vertex #88829 gap 6.594903174819485E-08 precision 7.594903174819485E-08
+Vertex #88828 gap 3.0841107025272144E-08 precision 4.084110702527215E-08
+13823x26
+Body 668173 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88891 gap 1.827940282323284E-08 precision 2.827940282323284E-08
+Vertex #88919 gap 2.1983753143536666E-08 precision 3.198375314353666E-08
+Vertex #88891 gap 5.483815382145576E-08 precision 6.483815382145576E-08
+Vertex #88890 gap 1.2956917103449068E-08 precision 2.295691710344907E-08
+Vertex #88919 gap 6.594903194746764E-08 precision 7.594903194746764E-08
+Vertex #88918 gap 3.084110702527235E-08 precision 4.0841107025272346E-08
+13823x26
+Body 669336 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #89696 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #89847 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92903 gap 1.2265949810757117E-07 precision 1.3265949810757118E-07
+Vertex #92903 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92913 gap 1.2265949810665433E-07 precision 1.3265949810665434E-07
+Vertex #92913 gap 1.4906720234928636E-07 precision 1.5906720234928637E-07
+13804x4
+Body 678454 initial PK_BODY_check 4 faults, first state 13804
+Endpoint #92913 intersection distance 5.453644534455916E-07, precision 5.553644534455917E-07
+Endpoint #92903 intersection distance 5.453644534467915E-07, precision 5.553644534467915E-07
+Endpoint #89847 intersection distance 5.600095366725483E-07, precision 5.700095366725483E-07
+Endpoint #89696 intersection distance 5.600095366724265E-07, precision 5.700095366724265E-07
+Endpoint recheck 0
+{"phase":"read","ms":1867.4565,"cpu":3208.375404999999,"rss":389132,"heap":48018680,"allocated":73940528,"arena":25952256}
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003163261E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585297418E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442677693E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223836005366E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178551582E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176146168E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864488909E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408955057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425156342E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619950621387E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732569037E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846495147483E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003155999E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902319225E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585175313E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427519473E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835819121E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864096822E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408708057E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425577717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620259499013E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147346363245E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846361984313E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030797975E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024054167E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358538432E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442712308E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358631675E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651785062608E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217265176163219E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864625357E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408882427E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425283542E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162006597184E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814729582586E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846473764776E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217193003143724E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217183902396865E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585209598E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427470147E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835737887E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761545287E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864399516E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.217442140856097E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425293485E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321619943787014E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338146936400415E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846339964957E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031411524E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839024020078E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358505321E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427139036E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784904037E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761092072E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864218371E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408533684E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217442142531763E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161997800002E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814694680169E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684636801326E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930030807927E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023962363E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358510674E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427104748E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.628223835836038E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651784925468E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761301077E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864248169E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408923716E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425187682E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332162001902777E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.8338147318999976E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684646984891E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031331043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023476478E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217574358543456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2175984427245183E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238358936495E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178491043E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864292865E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425320772E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.3321620036601476E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814732459298E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.3366846520764377E-10 edge precision 5E-09
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2171930031458237E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2171839023302105E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.2175743585312456E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.217598442705122E-08 edge precision 5E-07
+Curve fit 24901 deviation 3.6282238357581566E-08 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24900 deviation 0 edge precision 5E-07
+Curve fit 24901 deviation 2.217265178504757E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2172651761476717E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.032432864640256E-09 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421408845197E-08 edge precision 5E-07
+Curve fit 24901 deviation 2.2174421425614947E-08 edge precision 5E-07
+Curve fit 24901 deviation 4.332161995846075E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.833814733590864E-10 edge precision 5E-09
+Curve fit 24901 deviation 3.336684655273187E-10 edge precision 5E-09
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 8.673617379884035E-19 edge precision 2.747557678816178E-06
+Curve fit 24901 deviation 2.168404344971009E-19 edge precision 5.556713097906312E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.555235641552031E-07
+Curve fit 24901 deviation 4.355825238257497E-19 edge precision 5.555235641549185E-07
+Curve fit 24901 deviation 6.517906145587457E-19 edge precision 5.55671309791241E-07
+Curve fit 24901 deviation 4.503029819097855E-19 edge precision 5.555235641582117E-07
+Curve fit 24901 deviation 2.2351400383409363E-19 edge precision 5.555235641545119E-07
+Curve fit 24901 deviation 3.0665868333667484E-19 edge precision 5.556713097914037E-07
+Curve fit 24901 deviation 4.336808689942018E-19 edge precision 5.556713097907938E-07
+Curve fit 24901 deviation 4.97419434640769E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910268374585E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.966517828191045E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.2969102668844754E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.658513917048228E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.296910267561351E-10 edge precision 5E-09
+Curve fit 24901 deviation 4.974194346511573E-10 edge precision 5E-09
+{"phase":"write","ms":316.9953,"cpu":345.7960559999992,"rss":389132,"heap":81819216,"allocated":101448680,"arena":25690112}

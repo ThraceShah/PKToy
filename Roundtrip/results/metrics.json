@@ -1,0 +1,569 @@
+[
+  {
+    "model": "nist_ftc_11_asme1_rb.stp",
+    "source_sha256": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+    "export_sha256": "aa75754d35efc3de063e686049ae83773d96c67d560e4ef0c7953af242415384",
+    "pk": {
+      "faces": 6,
+      "edges": 6,
+      "vertices": 6,
+      "volume": 5.129386136422678e-06,
+      "area": 0.005474478682976483,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "back": {
+      "faces": 6,
+      "edges": 6,
+      "vertices": 6,
+      "volume": 5.129386136422678e-06,
+      "area": 0.005474478682976482,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "solids": 1,
+      "box": [
+        -0.0315000001,
+        -0.0315000001,
+        -0.0015000001000000011,
+        0.0315000001,
+        0.0315000001,
+        0.0015000001
+      ],
+      "area": 0.0054744786829764806,
+      "volume": 5.12938613642268e-06,
+      "valid": true
+    },
+    "cross": {
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "solids": 1,
+      "box": [
+        -0.0315000001,
+        -0.0315000001,
+        -0.0015000001000000011,
+        0.0315000001,
+        0.0315000001,
+        0.0015000001
+      ],
+      "area": 0.005474478682976481,
+      "volume": 5.129386136422678e-06,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.01531839370727539
+  },
+  {
+    "model": "nist-d2mi-models_827-9999-905.stp",
+    "source_sha256": "a0619330351df8a333376a3b69838c0fe02ee41307e924d36b77c26ec1f71254",
+    "export_sha256": "f646bd41bd283721c25152b64263555645dd265d1b1149b2cf69c3ced9291572",
+    "pk": {
+      "faces": 9,
+      "edges": 9,
+      "vertices": 9,
+      "volume": 2.7227530420626476e-07,
+      "area": 0.0007771340465885674,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "back": {
+      "faces": 9,
+      "edges": 9,
+      "vertices": 9,
+      "volume": 2.722753042062648e-07,
+      "area": 0.0007771340465885672,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 9,
+      "edges": 16,
+      "vertices": 10,
+      "solids": 1,
+      "box": [
+        -0.0027813000999999996,
+        -0.0027813000999999996,
+        -0.0231140001,
+        0.0027813000999999996,
+        0.0027813000999999996,
+        0.0021590001
+      ],
+      "area": 0.0007771340465861598,
+      "volume": 2.7227530420888744e-07,
+      "valid": true
+    },
+    "cross": {
+      "faces": 9,
+      "edges": 16,
+      "vertices": 10,
+      "solids": 1,
+      "box": [
+        -0.0027813000999999996,
+        -0.0027813000999999996,
+        -0.0231140001,
+        0.0027813000999999996,
+        0.0027813000999999996,
+        0.0021590000999999995
+      ],
+      "area": 0.00077713404658616,
+      "volume": 2.722753042088874e-07,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.0008645001798868179
+  },
+  {
+    "model": "adafruit_67_9V_battery_holder.stp",
+    "source_sha256": "c249d6e6d565c778085cf9a2c86474d25b188b22a3ebe7c5862b8c0b0f9dd9ea",
+    "export_sha256": "16d73a21fd05731f87b655d59876622f58d511b2e5263ba2ea1361689495f755",
+    "pk": {
+      "faces": 26,
+      "edges": 56,
+      "vertices": 32,
+      "volume": 4.6846182168131855e-05,
+      "area": 0.008398994079238846,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "back": {
+      "faces": 26,
+      "edges": 56,
+      "vertices": 32,
+      "volume": 4.684618216813184e-05,
+      "area": 0.008398994079238843,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 26,
+      "edges": 56,
+      "vertices": 32,
+      "solids": 1,
+      "box": [
+        -1.000000036712179e-10,
+        -1.0000000263677968e-10,
+        -1.0000000024980017e-10,
+        0.06800000010000003,
+        0.03300000010000001,
+        0.02100000010000001
+      ],
+      "area": 0.00839899574996912,
+      "volume": 4.684623530873716e-05,
+      "valid": true
+    },
+    "cross": {
+      "faces": 26,
+      "edges": 56,
+      "vertices": 32,
+      "solids": 1,
+      "box": [
+        -1.000000036712179e-10,
+        -1.0000000263677968e-10,
+        -1.0000000024980017e-10,
+        0.06800000010000003,
+        0.03300000010000001,
+        0.02100000010000001
+      ],
+      "area": 0.008398995749969123,
+      "volume": 4.684623530873716e-05,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 3.469446951953614e-15,
+    "occ_box_mesh_mm": 3.686287386450715e-15
+  },
+  {
+    "model": "opencascade-dataset_OCC22459-TEST2.stp",
+    "source_sha256": "0ecef085451c42c64cee64fbc4e0bb9cddf2667fd21a94cd24f40392d0561a7b",
+    "export_sha256": "2c57690bff8352ce9e25c52b5b0e85210ca93bf90ee16051181c420a220483ef",
+    "pk": {
+      "faces": 8,
+      "edges": 25,
+      "vertices": 20,
+      "volume": 0,
+      "area": 16.16745002293915,
+      "definitions": 3,
+      "occurrences": 3,
+      "solids": 0,
+      "faults": 0
+    },
+    "back": {
+      "faces": 8,
+      "edges": 25,
+      "vertices": 20,
+      "volume": 0,
+      "area": 16.16745002293915,
+      "definitions": 3,
+      "occurrences": 3,
+      "solids": 0,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 8,
+      "edges": 53,
+      "vertices": 54,
+      "solids": 0,
+      "box": [
+        -1e+97,
+        -1.0000787281351221e-10,
+        -1e+97,
+        1e+97,
+        1.8157576821526278,
+        1e+97
+      ],
+      "area": 16.167664213912676,
+      "volume": 0.0,
+      "valid": true
+    },
+    "cross": {
+      "faces": 8,
+      "edges": 27,
+      "vertices": 20,
+      "solids": 0,
+      "box": [
+        -1.000012221335055e-10,
+        -1.0000119371179608e-10,
+        -9.999999999999999e-11,
+        3.3704233649017903,
+        1.8157576821526216,
+        1.6722629903775423
+      ],
+      "area": 16.167664213912676,
+      "volume": 0.0,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 2.220446049250313e-13
+  },
+  {
+    "model": "draftwright_plain_shaft_knurl.stp",
+    "source_sha256": "ed21d05304c7bf940954f45ecde884458b26b4e6bb278167c544cee77dcebfab",
+    "export_sha256": "0505f34a537cba95f4f72f35319ef9a0a2aa2a7762e4e41809f01bfe8b252700",
+    "pk": {
+      "faces": 3,
+      "edges": 3,
+      "vertices": 2,
+      "volume": 2.3561944901923448e-06,
+      "area": 0.0010995574287564274,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "back": {
+      "faces": 3,
+      "edges": 3,
+      "vertices": 2,
+      "volume": 2.3561944901923448e-06,
+      "area": 0.0010995574287564274,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 3,
+      "edges": 3,
+      "vertices": 2,
+      "solids": 1,
+      "box": [
+        -0.005,
+        -0.005,
+        0.0,
+        0.005,
+        0.005,
+        0.03
+      ],
+      "area": 0.0010995574287564899,
+      "volume": 2.356194490192345e-06,
+      "valid": true
+    },
+    "cross": {
+      "faces": 3,
+      "edges": 3,
+      "vertices": 2,
+      "solids": 1,
+      "box": [
+        -0.005,
+        -0.005,
+        0.0,
+        0.005,
+        0.005,
+        0.03
+      ],
+      "area": 0.0010995574287564276,
+      "volume": 2.3561944901923448e-06,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.001553911715745926
+  },
+  {
+    "model": "pmix_assembly_two_parts.stp",
+    "source_sha256": "ae793550181e3b972493d98ecab3c5b481c4b4aceff5a90d98d09d505049ae11",
+    "export_sha256": "3f84af8c1eb4a12d81c017af560af6bbfca4286dc108ef80acf1d6ea4df27928",
+    "pk": {
+      "faces": 12,
+      "edges": 24,
+      "vertices": 16,
+      "volume": 8.352e-06,
+      "area": 0.0038399999999999997,
+      "definitions": 2,
+      "occurrences": 2,
+      "solids": 2,
+      "faults": 0
+    },
+    "back": {
+      "faces": 12,
+      "edges": 24,
+      "vertices": 16,
+      "volume": 8.352e-06,
+      "area": 0.0038400000000000005,
+      "definitions": 2,
+      "occurrences": 2,
+      "solids": 2,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 12,
+      "edges": 24,
+      "vertices": 16,
+      "solids": 2,
+      "box": [
+        0.0,
+        0.0,
+        0.0,
+        0.04,
+        0.024,
+        0.024
+      ],
+      "area": 0.0038399999999999997,
+      "volume": 8.352e-06,
+      "valid": true
+    },
+    "cross": {
+      "faces": 12,
+      "edges": 24,
+      "vertices": 16,
+      "solids": 2,
+      "box": [
+        0.0,
+        0.0,
+        0.0,
+        0.04,
+        0.024,
+        0.024000000000000004
+      ],
+      "area": 0.00384,
+      "volume": 8.352e-06,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.0
+  },
+  {
+    "model": "freecad_as1-ac-214.stp",
+    "source_sha256": "1bb1a0e55dc4a0169e329529eb520596690f8745077c1bdd2f9fa41fa5a2aa95",
+    "export_sha256": "262565bd33d76cb1293997d3bfff82632ec94c1e90f09cc2d2cf49233cd1c10d",
+    "pk": {
+      "faces": 160,
+      "edges": 354,
+      "vertices": 236,
+      "volume": 0.0007659317461970292,
+      "area": 0.14164482131356315,
+      "definitions": 5,
+      "occurrences": 18,
+      "solids": 18,
+      "faults": 0
+    },
+    "back": {
+      "faces": 160,
+      "edges": 354,
+      "vertices": 236,
+      "volume": 0.0007659317461970292,
+      "area": 0.14164482131356315,
+      "definitions": 5,
+      "occurrences": 18,
+      "solids": 18,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 160,
+      "edges": 354,
+      "vertices": 236,
+      "solids": 18,
+      "box": [
+        -0.01000000000000003,
+        0.0,
+        -0.007000000000000086,
+        0.18999999999999997,
+        0.15,
+        0.07999999999999997
+      ],
+      "area": 0.14164482131356332,
+      "volume": 0.0007659317461970295,
+      "valid": true
+    },
+    "cross": {
+      "faces": 160,
+      "edges": 354,
+      "vertices": 236,
+      "solids": 18,
+      "box": [
+        -0.01000000000000003,
+        0.0,
+        -0.007000000000000086,
+        0.18999999999999997,
+        0.15,
+        0.07999999999999997
+      ],
+      "area": 0.14164482131356332,
+      "volume": 0.000765931746197029,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 1.4901161193847656e-05
+  },
+  {
+    "model": "adafruit_6536_Metro_ESP32-P4_rev_A1.stp",
+    "source_sha256": "ab95ccea0e22aa380a2e71ae5e246d426a60fc2963e7823511a81eed0c312539",
+    "export_sha256": "f2934c9efc083db6b6390c8d08934cd258c6e235de712b3ec1f5ed7a63b553af",
+    "pk": {
+      "faces": 16816,
+      "edges": 41762,
+      "vertices": 26249,
+      "volume": 9.975667867740441e-06,
+      "area": 0.019898517829338384,
+      "definitions": 329,
+      "occurrences": 630,
+      "solids": 630,
+      "faults": 0
+    },
+    "back": {
+      "faces": 16816,
+      "edges": 41762,
+      "vertices": 26249,
+      "volume": 9.975670094750459e-06,
+      "area": 0.019898519861575124,
+      "definitions": 329,
+      "occurrences": 630,
+      "solids": 630,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 16880,
+      "edges": 41994,
+      "vertices": 26249,
+      "solids": 630,
+      "box": [
+        -0.003238975910512601,
+        -0.00018850000011250013,
+        -0.0023826,
+        0.06858,
+        0.053340000000000005,
+        0.012117400000000004
+      ],
+      "area": 0.019900105321094697,
+      "volume": 9.97566259874365e-06,
+      "valid": true
+    },
+    "cross": {
+      "faces": 16816,
+      "edges": 41867,
+      "vertices": 26249,
+      "solids": 630,
+      "box": [
+        -0.003238975910512601,
+        -0.00018850000011250013,
+        -0.0023826,
+        0.06858,
+        0.053340000000000005,
+        0.012117400000000004
+      ],
+      "area": 0.019898524730870334,
+      "volume": 9.975666013800696e-06,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.0003343448042869568
+  },
+  {
+    "model": "nist_ftc_11_asme1_ap242-e2.stp",
+    "source_sha256": "20a92edf514ae0989d556f9c7b9f065aed741cfbb361b7fe4cb7938a1eb5c232",
+    "export_sha256": "9204075516e84b6a4841bf49992169b914fa5a1b5f537e2707a4f3d7bc383118",
+    "pk": {
+      "faces": 42,
+      "edges": 104,
+      "vertices": 72,
+      "volume": 5.135041127747717e-06,
+      "area": 0.0054736241000759795,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "back": {
+      "faces": 42,
+      "edges": 104,
+      "vertices": 72,
+      "volume": 5.135041127747718e-06,
+      "area": 0.005473624100075981,
+      "definitions": 1,
+      "occurrences": 1,
+      "solids": 1,
+      "faults": 0
+    },
+    "occ": {
+      "faces": 42,
+      "edges": 112,
+      "vertices": 74,
+      "solids": 1,
+      "box": [
+        -0.0315000001,
+        -0.0315000001,
+        -0.0015000001,
+        0.0315000001,
+        0.0315000001,
+        0.0015000001
+      ],
+      "area": 0.0054735991369934765,
+      "volume": 5.1350583922396926e-06,
+      "valid": true
+    },
+    "cross": {
+      "faces": 42,
+      "edges": 112,
+      "vertices": 74,
+      "solids": 1,
+      "box": [
+        -0.0315000001,
+        -0.0315000001,
+        -0.0015000001,
+        0.0315000001,
+        0.0315000001,
+        0.0015000001
+      ],
+      "area": 0.0054735664248024,
+      "volume": 5.135057194374747e-06,
+      "valid": true
+    },
+    "pk_box_mesh_mm": 0.0,
+    "occ_box_mesh_mm": 0.02125161699950695
+  }
+]

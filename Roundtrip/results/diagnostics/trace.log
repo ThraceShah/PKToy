@@ -1,0 +1,59 @@
+Function "STEPControl_Reader::ReadFile" not defined.
+Breakpoint 1 (STEPControl_Reader::ReadFile) pending.
+Function "STEPControl_Writer::Transfer" not defined.
+Breakpoint 2 (STEPControl_Writer::Transfer) pending.
+Function "STEPControl_Writer::Write" not defined.
+Breakpoint 3 (STEPControl_Writer::Write) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+['1', '1', '3'] 7.8.1
+OCC reader hit
+#0  0x00007fffef7c07e0 in STEPControl_Reader::ReadFile(char const*) () from /tmp/pkocc/squashfs-root/usr/lib/libTKDESTEP.so.7.8
+#1  0x00007ffff2d24c57 in Part::TopoShape::importStep(char const*) () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+#2  0x00007ffff2d242f0 in Part::TopoShape::read(char const*) () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+{"phase": "read", "ms": 17.810444347560406, "cpu": 3.736033999999999, "rss": 79868}
+OCC transfer hit
+#0  0x00007fffef7c5990 in STEPControl_Writer::Transfer(TopoDS_Shape const&, STEPControl_StepModelType, bool, Message_ProgressRange const&) () from /tmp/pkocc/squashfs-root/usr/lib/libTKDESTEP.so.7.8
+#1  0x00007ffff2d26771 in Part::TopoShape::exportStep(char const*) const () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+#2  0x00007ffff2bb2d52 in Part::TopoShapePy::exportStep(_object*) const () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+OCC transfer hit
+#0  0x00007fffef7c53a0 in STEPControl_Writer::Transfer(TopoDS_Shape const&, STEPControl_StepModelType, StepData_ConfParameters const&, bool, Message_ProgressRange const&) () from /tmp/pkocc/squashfs-root/usr/lib/libTKDESTEP.so.7.8
+#1  0x00007fffef7c5a31 in STEPControl_Writer::Transfer(TopoDS_Shape const&, STEPControl_StepModelType, bool, Message_ProgressRange const&) () from /tmp/pkocc/squashfs-root/usr/lib/libTKDESTEP.so.7.8
+#2  0x00007ffff2d26771 in Part::TopoShape::exportStep(char const*) const () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+OCC writer hit
+#0  0x00007fffef7c4750 in STEPControl_Writer::Write(char const*) () from /tmp/pkocc/squashfs-root/usr/lib/libTKDESTEP.so.7.8
+#1  0x00007ffff2d26a72 in Part::TopoShape::exportStep(char const*) const () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+#2  0x00007ffff2bb2d52 in Part::TopoShapePy::exportStep(_object*) const () from /tmp/pkocc/squashfs-root/usr/lib/Part.so
+{"phase": "write", "ms": 560.0699614733458, "cpu": 1.7636609999999997, "rss": 80252}
+{"faces": 12, "edges": 24, "vertices": 16, "solids": 2, "box": [0.0, 0.0, 0.0, 0.04, 0.024, 0.024], "area": 0.0038399999999999997, "volume": 8.352e-06, "valid": true}
+[New Thread 0x7fffed5296c0 (LWP 3290321)]
+[New Thread 0x7fffecd286c0 (LWP 3290322)]
+[New Thread 0x7fffe7fff6c0 (LWP 3290323)]
+[New Thread 0x7fffe77fe6c0 (LWP 3290324)]
+[New Thread 0x7fffe6ffd6c0 (LWP 3290325)]
+[New Thread 0x7fffe67fc6c0 (LWP 3290326)]
+[New Thread 0x7fffe5ffb6c0 (LWP 3290327)]
+[New Thread 0x7fffe57fa6c0 (LWP 3290328)]
+[New Thread 0x7fffe4ff96c0 (LWP 3290329)]
+[New Thread 0x7fffdffff6c0 (LWP 3290330)]
+[New Thread 0x7fffdf7fe6c0 (LWP 3290331)]
+[New Thread 0x7fffdeffd6c0 (LWP 3290332)]
+[New Thread 0x7fffde7fc6c0 (LWP 3290333)]
+[New Thread 0x7fffddffb6c0 (LWP 3290334)]
+[New Thread 0x7fffdd7fa6c0 (LWP 3290335)]
+[Thread 0x7fffecd286c0 (LWP 3290322) exited]
+[Thread 0x7fffe7fff6c0 (LWP 3290323) exited]
+[Thread 0x7fffe77fe6c0 (LWP 3290324) exited]
+[Thread 0x7fffed5296c0 (LWP 3290321) exited]
+[Thread 0x7fffe6ffd6c0 (LWP 3290325) exited]
+[Thread 0x7fffe57fa6c0 (LWP 3290328) exited]
+[Thread 0x7fffe5ffb6c0 (LWP 3290327) exited]
+[Thread 0x7fffe4ff96c0 (LWP 3290329) exited]
+[Thread 0x7fffe67fc6c0 (LWP 3290326) exited]
+[Thread 0x7fffdf7fe6c0 (LWP 3290331) exited]
+[Thread 0x7fffdeffd6c0 (LWP 3290332) exited]
+[Thread 0x7fffdffff6c0 (LWP 3290330) exited]
+[Thread 0x7fffdd7fa6c0 (LWP 3290335) exited]
+[Thread 0x7fffddffb6c0 (LWP 3290334) exited]
+[Thread 0x7fffde7fc6c0 (LWP 3290333) exited]
+[Inferior 1 (process 3290308) exited normally]

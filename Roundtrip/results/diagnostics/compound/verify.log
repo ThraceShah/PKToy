@@ -1,0 +1,13 @@
+PK 38.0.150
+{"phase":"read","ms":170.1907,"cpu":157.668499,"rss":84456,"heap":360112,"allocated":292392,"arena":262144}
+{"phase":"write","ms":28.0231,"cpu":28.03003000000001,"rss":85692,"heap":528456,"allocated":43952,"arena":262144}
+render faces
+render facet elapsed time:4 ms
+assemblies count:0
+bodiesSet count:1
+get part geometry elapsed time:6 ms
+render faces
+render facet elapsed time:0 ms
+assemblies count:0
+bodiesSet count:1
+get part geometry elapsed time:0 ms

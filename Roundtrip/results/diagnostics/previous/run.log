@@ -1,0 +1,168 @@
+PK 38.0.150
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+Cancelled 8 coincident opposite internal faces, joined 12 edges
+13823x16
+Body 23541 initial PK_BODY_check 16 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+13823x8
+Body 31727 initial PK_BODY_check 8 faults, first state 13823
+PK_EDGE_repair 8 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #85906 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85908 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 4.699132229018563E-08 precision 5.699132229018563E-08
+Vertex #85907 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85909 gap 5.392042344516408E-07 precision 5.492042344516408E-07
+Vertex #85906 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+Vertex #85907 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85908 gap 9.059300817604837E-07 precision 9.159300817604837E-07
+Vertex #85909 gap 9.059300817545386E-07 precision 9.159300817545386E-07
+13823x2
+Body 99183 initial PK_BODY_check 2 faults, first state 13823
+PK_EDGE_repair 2 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88187 gap 2.6734950250099496E-08 precision 3.6734950250099496E-08
+Vertex #88261 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88289 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88261 gap 5.483815382007738E-08 precision 6.483815382007738E-08
+Vertex #88260 gap 1.2956917119601785E-08 precision 2.2956917119601785E-08
+Vertex #88289 gap 6.594903174805451E-08 precision 7.594903174805451E-08
+Vertex #88288 gap 3.0841107031170246E-08 precision 4.084110703117025E-08
+13823x26
+Body 123491 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88351 gap 1.8279402823204117E-08 precision 2.8279402823204118E-08
+Vertex #88379 gap 2.1983753167614838E-08 precision 3.198375316761484E-08
+Vertex #88351 gap 5.4838153819710136E-08 precision 6.483815381971014E-08
+Vertex #88350 gap 1.2956917119630589E-08 precision 2.2956917119630588E-08
+Vertex #88379 gap 6.594903196958303E-08 precision 7.594903196958303E-08
+Vertex #88378 gap 3.084110702518837E-08 precision 4.084110702518837E-08
+13823x26
+Body 124654 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88441 gap 1.827940282320372E-08 precision 2.827940282320372E-08
+Vertex #88469 gap 2.198375316760655E-08 precision 3.1983753167606546E-08
+Vertex #88441 gap 5.483815381995085E-08 precision 6.483815381995086E-08
+Vertex #88440 gap 1.2956917120038819E-08 precision 2.2956917120038818E-08
+Vertex #88469 gap 6.594903196937455E-08 precision 7.594903196937454E-08
+Vertex #88468 gap 3.084110702509751E-08 precision 4.084110702509751E-08
+13823x26
+Body 125817 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88531 gap 1.8279402823202076E-08 precision 2.8279402823202076E-08
+Vertex #88559 gap 2.1983753167607224E-08 precision 3.198375316760722E-08
+Vertex #88531 gap 5.483815382197947E-08 precision 6.483815382197947E-08
+Vertex #88530 gap 1.2956917073930548E-08 precision 2.2956917073930546E-08
+Vertex #88559 gap 6.594903194386643E-08 precision 7.594903194386642E-08
+Vertex #88558 gap 3.084110699469534E-08 precision 4.084110699469534E-08
+13823x26
+Body 126980 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88621 gap 1.8279402822686845E-08 precision 2.8279402822686845E-08
+Vertex #88649 gap 2.19837531676079E-08 precision 3.1983753167607896E-08
+Vertex #88621 gap 5.483815382112876E-08 precision 6.483815382112876E-08
+Vertex #88620 gap 1.295691707341918E-08 precision 2.295691707341918E-08
+Vertex #88649 gap 6.594903194378632E-08 precision 7.594903194378631E-08
+Vertex #88648 gap 3.084110699426311E-08 precision 4.0841106994263105E-08
+13823x26
+Body 128144 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88711 gap 1.8279402822686944E-08 precision 2.8279402822686944E-08
+Vertex #88739 gap 2.1983753167606357E-08 precision 3.198375316760636E-08
+Vertex #88711 gap 5.483815381987627E-08 precision 6.483815381987626E-08
+Vertex #88710 gap 1.2956917119843219E-08 precision 2.295691711984322E-08
+Vertex #88739 gap 6.594903196949985E-08 precision 7.594903196949985E-08
+Vertex #88738 gap 3.0841107025097814E-08 precision 4.084110702509782E-08
+13823x26
+Body 129307 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88801 gap 1.8279402822687143E-08 precision 2.8279402822687143E-08
+Vertex #88829 gap 2.198375316760597E-08 precision 3.198375316760597E-08
+Vertex #88801 gap 5.4838153820019965E-08 precision 6.483815382001997E-08
+Vertex #88800 gap 1.2956917119998413E-08 precision 2.295691711999841E-08
+Vertex #88829 gap 6.594903174819485E-08 precision 7.594903174819485E-08
+Vertex #88828 gap 3.0841107025272144E-08 precision 4.084110702527215E-08
+13823x26
+Body 130469 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #88891 gap 1.827940282323284E-08 precision 2.827940282323284E-08
+Vertex #88919 gap 2.1983753143536666E-08 precision 3.198375314353666E-08
+Vertex #88891 gap 5.483815382145576E-08 precision 6.483815382145576E-08
+Vertex #88890 gap 1.2956917103449068E-08 precision 2.295691710344907E-08
+Vertex #88919 gap 6.594903194746764E-08 precision 7.594903194746764E-08
+Vertex #88918 gap 3.084110702527235E-08 precision 4.0841107025272346E-08
+13823x26
+Body 131630 initial PK_BODY_check 26 faults, first state 13823
+PK_EDGE_repair 21 edges within 1E-05 m, PK_BODY_check 0 faults
+
+Vertex #89696 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #89847 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92903 gap 1.2265949810757117E-07 precision 1.3265949810757118E-07
+Vertex #92903 gap 1.482899564201473E-07 precision 1.5828995642014732E-07
+Vertex #92913 gap 1.2265949810665433E-07 precision 1.3265949810665434E-07
+Vertex #92913 gap 1.4906720234928636E-07 precision 1.5906720234928637E-07
+13804x4
+Body 140749 initial PK_BODY_check 4 faults, first state 13804
+Endpoint #92913 intersection distance 5.453644534455916E-07, precision 5.553644534455917E-07
+Endpoint #92903 intersection distance 5.453644534467915E-07, precision 5.553644534467915E-07
+Endpoint #89847 intersection distance 5.600095366725483E-07, precision 5.700095366725483E-07
+Endpoint #89696 intersection distance 5.600095366724265E-07, precision 5.700095366724265E-07
+Endpoint recheck 0
+{"phase":"read","ms":2867.7069,"cpu":4496.285116999999,"rss":277656,"heap":44021864,"allocated":82673928,"arena":25952256}
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24901 deviation 5.730427850604741E-09 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Fin fit 24900 deviation 0 edge precision 5E-07
+Unhandled exception. System.NotSupportedException: PK curve class 3004
+   at PKToy.Exchange.FromKernel.Curve(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 74
+   at PKToy.Exchange.FromKernel.Fin(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 180
+   at System.Linq.Enumerable.ArraySelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+   at System.Linq.Enumerable.ArraySelectIterator`2.ToArray()
+   at PKToy.Exchange.FromKernel.Loop(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 198
+   at System.Linq.Enumerable.ArraySelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+   at System.Linq.Enumerable.ArraySelectIterator`2.ToArray()
+   at PKToy.Exchange.FromKernel.Face(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 206
+   at System.Linq.Enumerable.ArraySelectIterator`2.Fill(ReadOnlySpan`1 source, Span`1 destination, Func`2 func)
+   at System.Linq.Enumerable.ArraySelectIterator`2.ToArray()
+   at PKToy.Exchange.FromKernel.BoundedBody(Int32 tag, Int32 original) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 271
+   at PKToy.Exchange.FromKernel.Body(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 214
+   at PKToy.Exchange.FromKernel.Part(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 289
+   at PKToy.Exchange.FromKernel.Part(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 311
+   at PKToy.Exchange.FromKernel.Part(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 311
+   at PKToy.Exchange.FromKernel.Part(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 311
+   at PKToy.Exchange.FromKernel.Part(Int32 tag) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 311
+   at PKToy.Exchange.FromKernel.Extract(Int32[] parts) in /home/thrace/code/PKToy/PKToy.Exchange/FromKernel.cs:line 319
+   at PKToy.Exchange.StepLoader.SaveStep(String path, Int32 partition) in /home/thrace/code/PKToy/PKToy.Exchange/StepLoader.cs:line 24
+   at Program.<>c__DisplayClass0_6.<<Main>$>b__13() in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 188
+   at Program.<<Main>$>g__Phase|0_3[T](String phase, Func`1 work, Func`2 bytes) in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 122
+   at Program.<Main>$(String[] args) in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 188

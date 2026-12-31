@@ -1,0 +1,8 @@
+{"phase":"read","ms":145.6921,"cpu":133.95367299999998,"rss":71116,"heap":393984,"allocated":333864,"arena":262144}
+{"phase":"write","ms":15.2556,"cpu":15.260485000000017,"rss":71116,"heap":814072,"allocated":289888,"arena":262144}
+{"phase":"read","ms":4.1422,"cpu":4.143965000000009,"rss":71116,"heap":878304,"allocated":66448,"arena":262144}
+{"phase":"write","ms":0.8595,"cpu":0.8608159999999998,"rss":71116,"heap":1157144,"allocated":273096,"arena":262144}
+{"phase":"read","ms":14.4525,"cpu":14.478836999999999,"rss":71116,"heap":1221376,"allocated":66448,"arena":262144}
+{"phase":"write","ms":0.9071,"cpu":0.9083660000000009,"rss":71116,"heap":1495120,"allocated":273096,"arena":262144}
+{"phase":"read","ms":3.9073,"cpu":3.908746000000008,"rss":71116,"heap":1560656,"allocated":66448,"arena":262144}
+{"phase":"write","ms":0.8435,"cpu":0.8447769999999934,"rss":71116,"heap":1839496,"allocated":273096,"arena":262144}

@@ -1,0 +1,32 @@
+PK 38.0.150
+Vertex #965 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #966 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #967 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #968 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #969 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #970 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #977 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #978 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #979 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #980 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #981 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #982 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #988 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #989 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #990 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #991 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+Vertex #994 gap 3.7499999999999556E-06 precision 3.7599999999999555E-06
+Vertex #995 gap 3.124999999999981E-06 precision 3.134999999999981E-06
+Vertex #996 gap 3.124999999999981E-06 precision 3.134999999999981E-06
+Vertex #997 gap 2.5000000000000066E-06 precision 2.5100000000000065E-06
+13823x10
+Body 54 initial PK_BODY_check 10 faults, first state 13823
+Error in PK_EDGE_repair with code PK_ERROR_bad_tolerance,err arg number:1,err arg index:0,err entity:0
+Unhandled exception. System.InvalidOperationException: PK_EDGE_repair(edges.Length, tags, &repair, &track.data) returned 1043
+   at PKToy.Exchange.Kernel.Check(Int32 error, String call) in /home/thrace/code/PKToy/PKToy.Exchange/Kernel.cs:line 8
+   at PKToy.Exchange.Mid2PK.KernelBodyBuilder.ProcessTopolGeom(Int32 pkBody) in /home/thrace/code/PKToy/PKToy.Exchange/Mid2PK.cs:line 219
+   at PKToy.Exchange.Mid2PK.KernelBodyBuilder.Build(IBodyObj midBody) in /home/thrace/code/PKToy/PKToy.Exchange/Mid2PK.cs:line 88
+   at PKToy.Exchange.Mid2PK.ResolveMid2PK(MidMgr midMgr) in /home/thrace/code/PKToy/PKToy.Exchange/Mid2PK.cs:line 24
+   at Program.<>c__DisplayClass0_0.<<Main>$>b__11() in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 184
+   at Program.<<Main>$>g__Phase|0_3[T](String phase, Func`1 work, Func`2 bytes) in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 122
+   at Program.<Main>$(String[] args) in /home/thrace/code/PKToy/Roundtrip/Program.cs:line 181
