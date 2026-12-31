@@ -1,6 +1,3 @@
-﻿using System.Linq.Expressions;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using Exchange.Midlayer;
 using NativeCorLib;
 
@@ -19,22 +16,25 @@ public unsafe class Mid2PK
         Kernel.Check(PK_SESSION_ask_curr_partition(&curPartition));
         PK_PARTITION_t partition;
         Kernel.Check(PK_PARTITION_create_empty(&partition));
-        Kernel.Check(PK_PARTITION_set_current(partition));
+        bool success = false;
         try
         {
+            Kernel.Check(PK_PARTITION_set_current(partition));
             var builder = new KernelBodyBuilder(midMgr);
             foreach (var body in midBodies) builder.Build(body);
             BuildInstances(midMgr);
+            success = true;
             return partition;
         }
-        catch
+        finally
         {
             Kernel.Check(PK_PARTITION_set_current(curPartition));
-            PK_PARTITION_delete_o_t options=new(true);
-            Kernel.Check(PK_PARTITION_delete(partition,&options));
-            throw;
+            if (!success)
+            {
+                PK_PARTITION_delete_o_t options = new(true);
+                Kernel.Check(PK_PARTITION_delete(partition, &options));
+            }
         }
-        finally { Kernel.Check(PK_PARTITION_set_current(curPartition)); }
     }
 
     static void BuildInstances(MidMgr mid)
@@ -43,21 +43,21 @@ public unsafe class Mid2PK
         {
             int tag;
             Kernel.Check(PK_ASSEMBLY_create_empty(&tag));
-            mid.SetObjExpId(a,tag);
+            mid.SetObjExpId(a, tag);
         }
         foreach (IMidObj a in mid.GetMidObjs<AssemblyObj>())
             foreach (var occurrence in ((AssemblyObj)a).Children)
             {
-                var f=occurrence.Placement;
-                var x=f.RefDir;
-                var y=Placement.Y(f);
-                var z=f.Axis;
-                var p=f.Location;
-                PK_TRANSF_sf_t matrix=new(x.X,y.X,z.X,p.X,x.Y,y.Y,z.Y,p.Y,x.Z,y.Z,z.Z,p.Z,0,0,0,1);
-                int transform,instance;
-                Kernel.Check(PK_TRANSF_create(&matrix,&transform));
-                PK_INSTANCE_sf_t sf=new(a.ExpId,transform,occurrence.Part.ExpId);
-                Kernel.Check(PK_INSTANCE_create(&sf,&instance));
+                var f = occurrence.Placement;
+                var x = f.RefDir;
+                var y = Placement.Y(f);
+                var z = f.Axis;
+                var p = f.Location;
+                PK_TRANSF_sf_t matrix = new(x.X, y.X, z.X, p.X, x.Y, y.Y, z.Y, p.Y, x.Z, y.Z, z.Z, p.Z, 0, 0, 0, 1);
+                int transform, instance;
+                Kernel.Check(PK_TRANSF_create(&matrix, &transform));
+                PK_INSTANCE_sf_t sf = new(a.ExpId, transform, occurrence.Part.ExpId);
+                Kernel.Check(PK_INSTANCE_create(&sf, &instance));
             }
     }
 
@@ -90,28 +90,29 @@ public unsafe class Mid2PK
             return body;
         }
 
-        private void MeasureEndpoint(VertexObj vertex,int curve)
+        private void MeasureEndpoint(VertexObj vertex, int curve)
         {
-            int point,result;
+            int point, result;
             double current;
-            Kernel.Check(PK_VERTEX_ask_point(vertex.ExpId,&point));
-            Kernel.Check(PK_VERTEX_ask_precision(vertex.ExpId,&current));
-            PK_GEOM_range_o_t options=new();
+            Kernel.Check(PK_VERTEX_ask_point(vertex.ExpId, &point));
+            Kernel.Check(PK_VERTEX_ask_precision(vertex.ExpId, &current));
+            PK_GEOM_range_o_t options = new();
             PK_range_2_r_t range;
-            Kernel.Check(PK_GEOM_range(point,curve,&options,&result,&range));
-            if (result!=PK_range_result_found_c) throw new InvalidDataException("No point-to-curve range");
-            if (range.distance<=current) return;
-            double limit=geom2PKTool.Unit.Tolerance;
-            if (range.distance>limit) throw new InvalidDataException($"Vertex #{vertex.ImpId.Id} gap {range.distance} exceeds {limit}");
-            double precision=Math.Min(limit,2*range.distance);
+            Kernel.Check(PK_GEOM_range(point, curve, &options, &result, &range));
+            if (result != PK_range_result_found_c) throw new InvalidDataException("No point-to-curve range");
+            if (range.distance <= current) return;
+            double limit = geom2PKTool.Unit.Tolerance;
+            if (range.distance > limit) throw new InvalidDataException($"Vertex #{vertex.ImpId.Id} gap {range.distance} exceeds {limit}");
+            double session; Kernel.Check(PK_SESSION_ask_precision(&session));
+            double precision = Math.Min(limit, range.distance + session);
             Console.WriteLine($"Vertex #{vertex.ImpId.Id} gap {range.distance} precision {precision}");
-            Kernel.Check(PK_VERTEX_set_precision(vertex.ExpId,precision));
+            Kernel.Check(PK_VERTEX_set_precision(vertex.ExpId, precision));
         }
 
         private void ProcessTopolGeom<TTopol, TGeom>(Dictionary<TTopol, TGeom> topoGeoMap,
         Action<UMList<PK_TOPOL_t>, UMList<PK_GEOM_t>, UMList<PK_LOGICAL_t>> attachFunc, Func<TTopol, bool> getSenseFunc) where TTopol : ITopolObj where TGeom : IGeoObj
         {
-            if (topoGeoMap.Count==0) return;
+            if (topoGeoMap.Count == 0) return;
             using var pkTopolList = new UMList<PK_TOPOL_t>(topoGeoMap.Count);
             using var pkGeomList = new UMList<PK_GEOM_t>(topoGeoMap.Count);
             using var pkSenseList = new UMList<PK_LOGICAL_t>(topoGeoMap.Count);
@@ -123,12 +124,12 @@ public unsafe class Mid2PK
                 midMgr.SetObjExpId(topoObj, pkTopol);
                 if (topoObj is EdgeObj edge && geom2PKTool.Unit.HasUncertainty)
                 {
-                    MeasureEndpoint(edge.Start!,pkGeom);
-                    if (edge.End!=edge.Start) MeasureEndpoint(edge.End!,pkGeom);
+                    MeasureEndpoint(edge.Start!, pkGeom);
+                    if (edge.End != edge.Start) MeasureEndpoint(edge.End!, pkGeom);
                 }
                 if (topoObj is FaceObj face && geom2PKTool.Unit.HasUncertainty)
                     foreach (var loop in face.Loops!.OfType<EdgeLoopObj>())
-                        foreach(var fin in loop.Fins!) MeasureEndpoint((fin.Orientation?fin.Edge!.Start:fin.Edge!.End)!,pkGeom);
+                        foreach (var fin in loop.Fins!) MeasureEndpoint((fin.Orientation ? fin.Edge!.Start : fin.Edge!.End)!, pkGeom);
                 pkTopolList.Add(pkTopol.Id);
                 pkGeomList.Add(pkGeom);
                 pkSenseList.Add(getSenseFunc(topoObj) ? PK_LOGICAL_true : PK_LOGICAL_false);
@@ -167,60 +168,60 @@ public unsafe class Mid2PK
             ProcessTopolGeom(vertexPointMap, VertexAttachPoints, topoObj => true);
             ProcessTopolGeom(edgeCurveMap, EdgeAttachCurves, topoObj => topoObj.Sense);
             ProcessTopolGeom(faceSurfMap, FaceAttachSurfs, topoObj => topoObj.Sence);
-            PK_BODY_check_o_t options=new(){max_faults=10000};
-            using PKScopeArray<PK_check_fault_t> faults=new();
-            Kernel.Check(PK_BODY_check(pkBody,&options,&faults.size,&faults.data));
-            if (faults.size==0) return;
-            var states=faults.Span.ToArray();
-            Console.WriteLine(string.Join(",",states.GroupBy(x=>x.state).Select(g=>$"{g.Key}x{g.Count()}")));
-            var unit=geom2PKTool.Unit;
-            Console.WriteLine($"Initial PK_BODY_check {faults.size} faults, first state {states[0].state}");
-            if (unit.HasUncertainty && states.All(x=>x.state==PK_FACE_state_self_int_c))
+            PK_BODY_check_o_t options = new() { max_faults = 10000 };
+            using PKScopeArray<PK_check_fault_t> faults = new();
+            Kernel.Check(PK_BODY_check(pkBody, &options, &faults.size, &faults.data));
+            if (faults.size == 0) return;
+            var states = faults.Span.ToArray();
+            Console.WriteLine(string.Join(",", states.GroupBy(x => x.state).Select(g => $"{g.Key}x{g.Count()}")));
+            var unit = geom2PKTool.Unit;
+            Console.WriteLine($"Body {pkBody} initial PK_BODY_check {faults.size} faults, first state {states[0].state}");
+            if (unit.HasUncertainty && states.All(x => x.state == PK_FACE_state_self_int_c))
             {
                 // Only classify an intersection as an endpoint if it lies
                 // inside the source uncertainty of an existing tolerant vertex.
-                foreach(var fault in states)
+                foreach (var fault in states)
                 {
-                    var face=midMgr.GetMidObjByExp<FaceObj>(fault.entity_1);
-                    var p=fault.position;
-                    bool matched=false;
-                    foreach(var loop in face.Loops!.OfType<EdgeLoopObj>())
-                    foreach(var fin in loop.Fins!)
-                    {
-                        var v=(fin.Orientation?fin.Edge!.Start:fin.Edge!.End)!;
-                        double precision,session;
-                        Kernel.Check(PK_VERTEX_ask_precision(v.ExpId,&precision));
-                        Kernel.Check(PK_SESSION_ask_precision(&session));
-                        if (precision<=session) continue;
-                        var q=v.Point!.Position;
-                        double dx=q.X*unit.LengthFactor-p.coord[0], dy=q.Y*unit.LengthFactor-p.coord[1], dz=q.Z*unit.LengthFactor-p.coord[2];
-                        double distance=Math.Sqrt(dx*dx+dy*dy+dz*dz);
-                        if(distance<=precision || distance>unit.Tolerance) continue;
-                        double required=Math.Min(distance+session,unit.Tolerance);
-                        Console.WriteLine($"Endpoint #{v.ImpId.Id} intersection distance {distance}, precision {required}");
-                        Kernel.Check(PK_VERTEX_set_precision(v.ExpId,required));
-                        matched=true;
-                    }
+                    var face = midMgr.GetMidObjByExp<FaceObj>(fault.entity_1);
+                    var p = fault.position;
+                    bool matched = false;
+                    foreach (var loop in face.Loops!.OfType<EdgeLoopObj>())
+                        foreach (var fin in loop.Fins!)
+                        {
+                            var v = (fin.Orientation ? fin.Edge!.Start : fin.Edge!.End)!;
+                            double precision, session;
+                            Kernel.Check(PK_VERTEX_ask_precision(v.ExpId, &precision));
+                            Kernel.Check(PK_SESSION_ask_precision(&session));
+                            if (precision <= session) continue;
+                            var q = v.Point!.Position;
+                            double dx = q.X * unit.LengthFactor - p.coord[0], dy = q.Y * unit.LengthFactor - p.coord[1], dz = q.Z * unit.LengthFactor - p.coord[2];
+                            double distance = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                            if (distance <= precision || distance > unit.Tolerance) continue;
+                            double required = Math.Min(distance + session, unit.Tolerance);
+                            Console.WriteLine($"Endpoint #{v.ImpId.Id} intersection distance {distance}, precision {required}");
+                            Kernel.Check(PK_VERTEX_set_precision(v.ExpId, required));
+                            matched = true;
+                        }
                     if (!matched) throw new InvalidDataException("Face self-intersection outside endpoint uncertainty");
                 }
-                using PKScopeArray<PK_check_fault_t> result=new();
-                Kernel.Check(PK_BODY_check(pkBody,&options,&result.size,&result.data));
+                using PKScopeArray<PK_check_fault_t> result = new();
+                Kernel.Check(PK_BODY_check(pkBody, &options, &result.size, &result.data));
                 Console.WriteLine($"Endpoint recheck {result.size}");
-                if (result.size==0) return;
+                if (result.size == 0) return;
                 throw new InvalidDataException($"Endpoint check {result[0].state}");
             }
-            if (!unit.HasUncertainty || unit.Tolerance<=0 || states.Any(x=>x.state!=PK_FACE_state_bad_edge_c))
+            if (!unit.HasUncertainty || unit.Tolerance <= 0 || states.Any(x => x.state != PK_FACE_state_bad_edge_c))
                 throw new InvalidDataException($"PK_BODY_check {faults.size} faults, first state {states[0].state}");
-            var edges=states.Select(x=>x.entity_2).Distinct().ToArray();
-            PK_EDGE_repair_o_t repair=new(){max_tolerance=unit.Tolerance};
-            using var track=new PKScopeData<PK_TOPOL_track_r_t>(&PK_TOPOL_track_r_f);
-            fixed(int* tags=edges)
-                Kernel.Check(PK_EDGE_repair(edges.Length,tags,&repair,&track.data));
-            using PKScopeArray<PK_check_fault_t> after=new();
-            Kernel.Check(PK_BODY_check(pkBody,&options,&after.size,&after.data));
+            var edges = states.Select(x => x.entity_2).Distinct().ToArray();
+            PK_EDGE_repair_o_t repair = new() { max_tolerance = unit.Tolerance };
+            using var track = new PKScopeData<PK_TOPOL_track_r_t>(&PK_TOPOL_track_r_f);
+            fixed (int* tags = edges)
+                Kernel.Check(PK_EDGE_repair(edges.Length, tags, &repair, &track.data));
+            using PKScopeArray<PK_check_fault_t> after = new();
+            Kernel.Check(PK_BODY_check(pkBody, &options, &after.size, &after.data));
             Console.WriteLine($"PK_EDGE_repair {edges.Length} edges within {unit.Tolerance} m, PK_BODY_check {after.size} faults");
-            Console.WriteLine(string.Join(",",after.Span.ToArray().GroupBy(x=>x.state).Select(g=>$"{g.Key}x{g.Count()}")));
-            if (after.size!=0) throw new InvalidDataException($"After repair: {after.size} faults, first state {after[0].state}");
+            Console.WriteLine(string.Join(",", after.Span.ToArray().GroupBy(x => x.state).Select(g => $"{g.Key}x{g.Count()}")));
+            if (after.size != 0) throw new InvalidDataException($"After repair: {after.size} faults, first state {after[0].state}");
         }
 
         private PK_BODY_t BuildTopol(IBodyObj midBody)
@@ -268,8 +269,8 @@ public unsafe class Mid2PK
             using var r = new PKScopeData<PK_BODY_create_topology_2_r_t>(&PK_BODY_create_topology_2_r_f);
             PK_BODY_create_topology_2_o_t op = new(GetBodyType(midBody));
             Kernel.Check(PK_BODY_create_topology_2(nTopols, pkTopoClassList.Data, nRelations, pkParentList.Data, pkChildList.Data, pkSenceList.Data, &op, &r.data));
-            if (r.data.n_create_faults!=1 || r.data.create_faults[0].state!=PK_BODY_state_ok_c || r.data.n_topols!=nTopols || r.data.body==0)
-                throw new InvalidDataException($"Body #{midBody.ImpId.Id} topology faults {r.data.n_create_faults}, first {(r.data.n_create_faults>0?r.data.create_faults[0].state:0)}");
+            if (r.data.n_create_faults != 1 || r.data.create_faults[0].state != PK_BODY_state_ok_c || r.data.n_topols != nTopols || r.data.body == 0)
+                throw new InvalidDataException($"Body #{midBody.ImpId.Id} topology faults {r.data.n_create_faults}, first {(r.data.n_create_faults > 0 ? r.data.create_faults[0].state : 0)}");
             SetTopolTags(r.data.topols, r.data.n_topols);
             return r.data.body;
         }

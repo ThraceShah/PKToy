@@ -378,36 +378,40 @@ public sealed class AssemblyObj : IMidObj
 {
     ImpId IMidObj.ImpId { get; set; }
     ExpId IMidObj.ExpId { get; set; }
-    public List<Occurrence> Children { get; }=[];
+    public List<Occurrence> Children { get; } = [];
 }
 
 public record Occurrence(IMidObj Part, Axis3D Placement);
 
 public static class Placement
 {
-    public static Axis3D Identity=>new(){Axis=new(0,0,1),RefDir=new(1,0,0)};
+    public static Axis3D Identity => new() { Axis = new(0, 0, 1), RefDir = new(1, 0, 0) };
     public static Vector3D Y(Axis3D f)
     {
-        var a=f.Axis;
-        var b=f.RefDir;
-        return new(a.Y*b.Z-a.Z*b.Y,a.Z*b.X-a.X*b.Z,a.X*b.Y-a.Y*b.X);
+        var a = f.Axis;
+        var b = f.RefDir;
+        return new(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
     }
 
     // Child coordinates are mapped by target * inverse(source).
-    public static Axis3D Between(Axis3D source,double sourceScale,Axis3D target,double targetScale)
+    public static Axis3D Between(Axis3D source, double sourceScale, Axis3D target, double targetScale)
     {
-        var x=target.RefDir;
-        var y=Y(target);
-        var z=target.Axis;
-        Vector3D Rotate(double a,double b,double c)=>new(a*x.X+b*y.X+c*z.X,a*x.Y+b*y.Y+c*z.Y,a*x.Z+b*y.Z+c*z.Z);
-        var sx=source.RefDir;
-        var sy=Y(source);
-        var sz=source.Axis;
-        var p=source.Location;
-        var q=target.Location;
-        double Dot(Vector3D v)=>sourceScale*(v.X*p.X+v.Y*p.Y+v.Z*p.Z);
-        var offset=Rotate(Dot(sx),Dot(sy),Dot(sz));
-        return new(){RefDir=Rotate(sx.X,sy.X,sz.X),Axis=Rotate(sx.Z,sy.Z,sz.Z),
-            Location=new(q.X*targetScale-offset.X,q.Y*targetScale-offset.Y,q.Z*targetScale-offset.Z)};
+        var x = target.RefDir;
+        var y = Y(target);
+        var z = target.Axis;
+        Vector3D Rotate(double a, double b, double c) => new(a * x.X + b * y.X + c * z.X, a * x.Y + b * y.Y + c * z.Y, a * x.Z + b * y.Z + c * z.Z);
+        var sx = source.RefDir;
+        var sy = Y(source);
+        var sz = source.Axis;
+        var p = source.Location;
+        var q = target.Location;
+        double Dot(Vector3D v) => sourceScale * (v.X * p.X + v.Y * p.Y + v.Z * p.Z);
+        var offset = Rotate(Dot(sx), Dot(sy), Dot(sz));
+        return new()
+        {
+            RefDir = Rotate(sx.X, sy.X, sz.X),
+            Axis = Rotate(sx.Z, sy.Z, sz.Z),
+            Location = new(q.X * targetScale - offset.X, q.Y * targetScale - offset.Y, q.Z * targetScale - offset.Z)
+        };
     }
 }
