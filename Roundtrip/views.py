@@ -38,7 +38,7 @@ for i,model in enumerate(Path('Roundtrip/models.txt').read_text().splitlines(),1
     draw=ImageDraw.Draw(image)
     draw.text((32,18),f'{i:02}   /   {model}',font=font(24),fill='#13314c')
     for col,title in enumerate(['FreeCAD  /  OCCT','PKToy  /  Parasolid','PKToy  /  re-import','Silhouette difference']):
-        draw.text((34+col*395,69),title,font=font(18),fill='#326079')
+        draw.text((34+col*395,54),title,font=font(18),fill='#326079')
     for row,(view,eye) in enumerate([('ISO',(1,-1,1)),('Top',(0,0,1)),('Front',(0,-1,0)),('Right',(1,0,0))]):
         projected=[project(m,eye) for m in meshes]
         lo=np.min([m.min(0) for m in projected],axis=0)
@@ -51,11 +51,11 @@ for i,model in enumerate(Path('Roundtrip/models.txt').read_text().splitlines(),1
         diff[a&~b]=[244,94,52]
         diff[b&~a]=[0,143,115]
         record[view]=dict(iou=iou(a,b),roundtrip=iou(b,c),occOnly=int((a&~b).sum()),pkOnly=int((b&~a).sum()))
-        y=101+row*310
+        y=105+row*310
         for col,m in enumerate([*(tint(x) for x in pixels),diff]):
             image.paste(Image.fromarray(m).resize((380,285),Image.Resampling.LANCZOS),(17+395*col,y))
-        draw.text((28,y+8),view,font=font(16),fill='#26465a')
-        draw.text((1214,y+8),f'IoU  {iou(a,b):.4%}',font=font(16),fill='#26465a')
+        draw.text((28,y-21),view,font=font(16),fill='#26465a')
+        draw.text((1214,y-21),f'IoU  {iou(a,b):.4%}',font=font(16),fill='#26465a')
     draw.text((25,1330),'Orange   OCCT only          Green   PKToy only          Grey   overlap            Common orthographic camera   /   960 × 720 mask',font=font(16),fill='#26465a')
     image.save(dest/f'{i:02}.png')
     (dest/f'{i:02}.json').write_text(json.dumps(record,indent=2))

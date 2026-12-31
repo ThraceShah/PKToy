@@ -213,7 +213,7 @@ public unsafe class Mid2PK
             if (!unit.HasUncertainty || unit.Tolerance <= 0 || states.Any(x => x.state != PK_FACE_state_bad_edge_c))
                 throw new InvalidDataException($"PK_BODY_check {faults.size} faults, first state {states[0].state}");
             var edges = states.Select(x => x.entity_2).Distinct().ToArray();
-            PK_EDGE_repair_o_t repair = new() { max_tolerance = unit.Tolerance };
+            PK_EDGE_repair_o_t repair = new() { max_tolerance = unit.Tolerance, intersect = true };
             using var track = new PKScopeData<PK_TOPOL_track_r_t>(&PK_TOPOL_track_r_f);
             fixed (int* tags = edges)
                 Kernel.Check(PK_EDGE_repair(edges.Length, tags, &repair, &track.data));

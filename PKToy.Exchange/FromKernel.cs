@@ -153,35 +153,40 @@ public unsafe sealed class FromKernel
             bool temporary = false;
             int curve;
             PK_LOGICAL_t sense;
-            Check(PK_EDGE_ask_oriented_curve(edge, &curve, &sense));
+            int kind;
+            PK_INTERVAL_t range;
+            PK_VECTOR_t* points = stackalloc PK_VECTOR_t[2];
+            Check(PK_EDGE_ask_geometry(edge, true, &curve, &kind, points, &range, &sense));
             if (curve == 0)
-            {
-                int kind; PK_INTERVAL_t range; PK_VECTOR_t* points = stackalloc PK_VECTOR_t[2];
                 Check(PK_EDGE_ask_geometry_nmnl(edge, true, &curve, &kind, points, &range, &sense));
-                if (curve == 0)
+            bool useFin = curve == 0;
+            if (useFin)
+            {
+                Check(PK_FIN_ask_geometry(tag, true, &curve, &kind, points, &range, &sense));
+                if (curve == 0) throw new NotSupportedException($"No fin geometry at edge {edge}");
+                if (!positive) sense = !sense;
+            }
+            if (useFin || kind is PK_CLASS_icurve or PK_CLASS_spcurve)
+            {
+                int status, fit, continuity;
+                double deviation;
+                PK_CURVE_make_bcurve_o_t options = new() { tolerance = precision / 10 };
+                Check(PK_CURVE_make_bcurve_2(curve, range, &options, &status, &fit, &deviation, &continuity));
+                if (status != PK_CURVE_make_bcurve_exact_c && (status != PK_CURVE_make_bcurve_approx_c || deviation > options.tolerance))
                 {
-                    Check(PK_FIN_ask_geometry(tag, true, &curve, &kind, points, &range, &sense));
-                    if (curve == 0) throw new NotSupportedException($"No fin geometry at edge {edge}");
-                    int status, fit, continuity;
-                    double deviation;
-                    PK_CURVE_make_bcurve_o_t options = new() { tolerance = precision / 10 };
-                    Check(PK_CURVE_make_bcurve_2(curve, range, &options, &status, &fit, &deviation, &continuity));
-                    if (status != PK_CURVE_make_bcurve_exact_c && (status != PK_CURVE_make_bcurve_approx_c || deviation > options.tolerance))
-                        throw new InvalidDataException($"Fin fit status {status} deviation {deviation}");
-                    Console.WriteLine($"Fin fit {status} deviation {deviation} edge precision {precision}");
-                    curve = fit;
-                    temporary = true;
-                    if (!positive) sense = !sense;
+                    if (fit != 0) Check(PK_ENTITY_delete(1, &fit));
+                    throw new InvalidDataException($"Curve fit status {status} deviation {deviation}");
                 }
-
+                Console.WriteLine($"Curve fit {status} deviation {deviation} edge precision {precision}");
+                curve = fit;
+                temporary = true;
             }
             try
             {
                 e = edges[edge] = new() { Sense = sense, Curve = Curve(curve) };
                 if (ends[0] == 0 && ends[1] == 0)
                 {
-                    PK_VECTOR_t p;
-                    Check(PK_CURVE_eval(curve, 0, 0, &p));
+                    PK_VECTOR_t p = points[0];
                     e.Start = e.End = new() { Point = new() { Position = Point(p) } };
                 }
                 else { e.Start = Vertex(ends[0]); e.End = Vertex(ends[1]); }

@@ -6,3 +6,4 @@ draftwright_plain_shaft_knurl.stp
 pmix_assembly_two_parts.stp
 freecad_as1-ac-214.stp
 adafruit_6536_Metro_ESP32-P4_rev_A1.stp
+nist_ftc_11_asme1_ap242-e2.stp
