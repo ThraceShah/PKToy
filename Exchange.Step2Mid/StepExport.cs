@@ -225,7 +225,8 @@ public sealed class StepExport(StepArena arena)
 
     E Body(IBodyObj body)
     {
-        var faces=((FaceShellObj)body.Regions!.Single().Shells!.Single()).Faces!;
+        var shells=body.Regions!.Single().Shells!.Cast<FaceShellObj>().ToArray();
+        var faces=shells[0].Faces!;
         if (body is SheetBodyObj)
         {
             var shell=Make<Open_shellVisitor>();
@@ -236,6 +237,22 @@ public sealed class StepExport(StepArena arena)
         }
         var outer=Make<Closed_shellVisitor>();
         outer.cfs_faces=List(Array.ConvertAll(faces,Face));
+        if (shells.Length>1)
+        {
+            var brep=Make<Brep_with_voidsVisitor>();
+            brep.outer=outer;
+            brep.voids=List(shells.Skip(1).Select(x=>
+            {
+                var shell=Make<Closed_shellVisitor>();
+                shell.cfs_faces=List(Array.ConvertAll(x.Faces!,Face));
+                var oriented=Make<Oriented_closed_shellVisitor>();
+                Derived.SetFaces(oriented);
+                oriented.closed_shell_element=shell;
+                oriented.orientation=false;
+                return oriented.Entity;
+            }).ToArray());
+            return brep;
+        }
         var solid=Make<Manifold_solid_brepVisitor>();
         solid.outer=outer;
         return solid;
@@ -262,7 +279,9 @@ public sealed class StepExport(StepArena arena)
             ENDSEC;
             END-ISO-10303-21;
             """u8));
-        foreach(var body in mid.GetMidObjs<IBodyObj>())
+        Dictionary<IMidObj,(E rep,E def)> products=[];
+        var origin=Frame(Placement.Identity);
+        foreach(var body in mid.GetMidObjs<IMidObj>().Where(x=>x is IBodyObj or AssemblyObj))
         {
             var product=Make<ProductVisitor>();
             product.id=product.name=arena.Text($"Part {product.Entity.LineId}");
@@ -274,14 +293,63 @@ public sealed class StepExport(StepArena arena)
             def.frame_of_reference=graph[6];
             var shape=Make<Product_definition_shapeVisitor>();
             shape.definition=new Characterized_definitionVisitor(def.Entity);
-            E rep=body is SolidBodyObj ? Make<Advanced_brep_shape_representationVisitor>().Entity :
+            E rep=body is AssemblyObj ? Make<Shape_representationVisitor>().Entity : body is SolidBodyObj ? Make<Advanced_brep_shape_representationVisitor>().Entity :
                 Make<Manifold_surface_shape_representationVisitor>().Entity;
             var r=rep.As<Shape_representationVisitor>();
-            r.items=List(Body(body));
+            if (body is IBodyObj b) r.items=List(origin,Body(b));
+            products[body]=(rep,def.Entity);
             r.context_of_items=graph[3];
+            if (body is IBodyObj part && part.Unit.HasUncertainty && part.Unit.Tolerance>0)
+            {
+                var length=arena.Make<Length_measureVisitor>();
+                length.Value=part.Unit.Tolerance;
+                var measure=Make<Uncertainty_measure_with_unitVisitor>();
+                measure.value_component=new Measure_valueVisitor(length);
+                measure.unit_component=new UnitVisitor(graph[0]);
+                measure.name=arena.Text("distance_accuracy_value");
+                var ctx=Complex("GEOMETRIC_REPRESENTATION_CONTEXT","GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT",
+                    "GLOBAL_UNIT_ASSIGNED_CONTEXT","REPRESENTATION_CONTEXT");
+                var geo=ctx.As<Geometric_representation_contextVisitor>();
+                geo.coordinate_space_dimension=3;
+                var units=ctx.As<Global_unit_assigned_contextVisitor>();
+                units.units=graph[3].As<Global_unit_assigned_contextVisitor>().units;
+                var uncertainty=ctx.As<Global_uncertainty_assigned_contextVisitor>();
+                uncertainty.uncertainty=List(measure.Entity);
+                r.context_of_items=ctx;
+            }
             var link=Make<Shape_definition_representationVisitor>();
             link.definition=new Represented_definitionVisitor(shape.Entity);
             link.used_representation=rep;
+        }
+        foreach (var group in mid.GetMidObjs<AssemblyObj>())
+        {
+            var owner=products[group];
+            var rep=owner.rep.As<Shape_representationVisitor>();
+            List<E> items=[origin];
+            foreach (var instance in group.Children)
+            {
+                var child=products[instance.Part];
+                var placement=Frame(instance.Placement);
+                items.Add(placement);
+                var usage=Make<Next_assembly_usage_occurrenceVisitor>();
+                usage.id=usage.name=usage.reference_designator=arena.Text($"Instance {usage.Entity.LineId}");
+                usage.relating_product_definition=owner.def;
+                usage.related_product_definition=child.def;
+                var shape=Make<Product_definition_shapeVisitor>();
+                shape.definition=new Characterized_definitionVisitor(usage.Entity);
+                var transform=Make<Item_defined_transformationVisitor>();
+                transform.transform_item_1=origin;
+                transform.transform_item_2=placement;
+                var relation=Complex("REPRESENTATION_RELATIONSHIP","REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION",
+                    "SHAPE_REPRESENTATION_RELATIONSHIP").As<Representation_relationship_with_transformationVisitor>();
+                relation.rep_1=child.rep;
+                relation.rep_2=owner.rep;
+                relation.transformation_operator=new TransformationVisitor(transform.Entity);
+                var context=Make<Context_dependent_shape_representationVisitor>();
+                context.representation_relation=relation;
+                context.represented_product_relation=shape;
+            }
+            rep.items=List(items.ToArray());
         }
         Part21<Model>.Write(output,graph.ToArray(),options:new(ValidateCombinations:true));
     }

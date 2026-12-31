@@ -204,6 +204,11 @@ public unsafe class PKSession
 
     public static void SavePart(string partName, PK_PARTITION_t partition)
     {
+        if (Path.GetExtension(partName).ToLowerInvariant() is ".step" or ".stp")
+        {
+            PKToy.Exchange.StepLoader.SaveStep(partName,partition);
+            return;
+        }
         var parts = new PKScopeArray<PK_PART_t>();
         PK_SESSION_ask_parts(&parts.size, &parts.data);
         PK_PART_transmit_o_t transmitOptions = new();
@@ -213,6 +218,13 @@ public unsafe class PKSession
 
     public static void SavePart(string partName)
     {
+        if (Path.GetExtension(partName).ToLowerInvariant() is ".step" or ".stp")
+        {
+            int partition;
+            if (PK_SESSION_ask_curr_partition(&partition)!=0) throw new InvalidOperationException("No current partition");
+            PKToy.Exchange.StepLoader.SaveStep(partName,partition);
+            return;
+        }
         var parts = new PKScopeArray<PK_PART_t>();
         PK_SESSION_ask_parts(&parts.size, &parts.data);
         PK_PART_transmit_o_t transmitOptions = new();

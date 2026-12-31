@@ -69,6 +69,8 @@ class MainView : ViewBase
         OpenFile(filename);
     }
 
+    private int displayedPartition;
+
     internal void OpenFile(string filename)
     {
         long before = Process.GetCurrentProcess().WorkingSet64 / 1024 / 1024;
@@ -94,6 +96,7 @@ class MainView : ViewBase
         Console.WriteLine($"after Memory Used: {after}MB");
         Console.WriteLine($"after-before={after - before}MB");
 
+        displayedPartition=partitionTag;
         this.TopolTree.UpdateTree(partitionTag);
     }
 
@@ -103,7 +106,7 @@ class MainView : ViewBase
         {
             SuggestedFileName = "part.x_t",
             Title = "保存文件",
-            FileTypeChoices = [new FilePickerFileType("pk files") { Patterns = ["*.x_t", ".x_b"] }],
+            FileTypeChoices = [new FilePickerFileType("pk files") { Patterns = ["*.x_t", "*.x_b"] }, new FilePickerFileType("STEP AP214") { Patterns = ["*.stp", "*.step"] }],
         };
         var result = await _window.StorageProvider.SaveFilePickerAsync(option);
         if (result is null)
@@ -113,7 +116,12 @@ class MainView : ViewBase
         SaveFile(result.TryGetLocalPath()!);
     }
 
-    internal void SaveFile(string filename) => PKSession.SavePart(filename);
+    internal void SaveFile(string filename)
+    {
+        if (displayedPartition!=0 && System.IO.Path.GetExtension(filename).ToLowerInvariant() is ".stp" or ".step")
+            PKSession.SavePart(filename,displayedPartition);
+        else PKSession.SavePart(filename);
+    }
 
     private void ResetClick(object obj)
     {
@@ -122,6 +130,7 @@ class MainView : ViewBase
 
     internal void Reset()
     {
+        displayedPartition=0;
         PKSession.StopSession();
         PKSession.NewSession();
         var asm = new AsmGeometry();
@@ -196,6 +205,7 @@ class MainView : ViewBase
     {
         var watch = new Stopwatch();
         watch.Start();
+        displayedPartition=0;
         var asm = PKSession.OpenCurrentPartition();
         this.GL.GLControl.UpdateGeometry(asm);
         this.TopolTree.UpdateTree();

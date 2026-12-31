@@ -18,7 +18,7 @@ public sealed class Step2Mid
     public static (Func<MidMgr>, Action<IBufferWriter<byte>>) Read(string path, StepArena arena)
     {
         var rows = Part21<Model>.Resolve(arena, path, out var header, new(true));
-        return (() => new Step2Mid().Build(rows), output => Part21<Model>.Write(output, rows, header, new(true)));
+        return (() => new Step2Mid().Build(rows), output => Part21<Model>.Write(output, rows, header, new(Compatible:true)));
     }
 
     static Vector3D Point(E e)
@@ -119,7 +119,7 @@ public sealed class Step2Mid
     FaceObj Face(E e)
     {
         var f=e.As<Face_surfaceVisitor>();
-        return new FaceObj { Surf=Surface(f.face_geometry), Sence=f.same_sense, Loops=f.bounds.Span.ToArray().Select(Loop).ToArray() };
+        var face=mid.GetOrCreateMidObj<FaceObj>(e.LineId); face.Surf=Surface(f.face_geometry); face.Sence=f.same_sense; face.Loops=f.bounds.Span.ToArray().Select(Loop).ToArray(); return face;
     }
 
     FaceShellObj Shell(E e, bool closed) => new() { Closed=closed, Oriented=true,
@@ -149,14 +149,141 @@ public sealed class Step2Mid
             {
                 var m=x.As<Measure_with_unitVisitor>();
                 if (m.value_component.Entity.TryAs<Length_measureVisitor>(out var l))
-                    unit.Tolerance=l.Value*Factor(m.unit_component.Entity);
+                    { unit.Tolerance=l.Value*Factor(m.unit_component.Entity); unit.HasUncertainty=true; }
             }
         return unit;
+    }
+
+    void Assemblies(E[] rows,Dictionary<int,List<IBodyObj>> bodies)
+    {
+        var links=rows.OfVisitor<Representation_relationship_with_transformationVisitor>().ToArray();
+        if (links.Length==0) return;
+        Dictionary<int,int> parent=[];
+        int Root(int id)
+        {
+            while(parent.TryGetValue(id,out int next)) id=next;
+            return id;
+        }
+        foreach (var relation in rows.OfVisitor<Shape_representation_relationshipVisitor>())
+        {
+            if (relation.Entity.Is<Representation_relationship_with_transformationVisitor>()) continue;
+            var a=Root(((E)relation.rep_1).LineId);
+            var b=Root(((E)relation.rep_2).LineId);
+            if (a!=b) parent[a]=b;
+        }
+        Dictionary<int,List<IBodyObj>> groups=[];
+        Dictionary<int,double> scales=[];
+        foreach(var rep in rows.OfVisitor<Shape_representationVisitor>())
+        {
+            int id=Root(rep.Entity.LineId);
+            scales[id]=Units(rep.context_of_items).LengthFactor;
+            if (!groups.ContainsKey(id)) groups[id]=[];
+            foreach (var item in rep.items.Span)
+                if (bodies.TryGetValue(item.LineId,out var parts)) groups[id].AddRange(parts);
+        }
+        var assemblies=links.Select(x=>Root(((E)x.rep_2).LineId)).ToHashSet();
+        Dictionary<int,IMidObj> partsByRep=[];
+        IMidObj Part(int id)
+        {
+            if (partsByRep.TryGetValue(id,out var existing)) return existing;
+            var defs=groups[id].Distinct().ToArray();
+            if (!assemblies.Contains(id))
+            {
+                if (defs.Length==1) return partsByRep[id]=defs[0];
+                if (defs.Length==0) throw new NotSupportedException($"Empty representation #{id}");
+            }
+            var group=mid.CreateMidObj<AssemblyObj>();
+            foreach(var def in defs) group.Children.Add(new(def,Placement.Identity));
+            return partsByRep[id]=group;
+        }
+        foreach(var link in links)
+        {
+            int child=Root(((E)link.rep_1).LineId), owner=Root(((E)link.rep_2).LineId);
+            var op=link.transformation_operator.Entity.As<Item_defined_transformationVisitor>();
+            var frame=Placement.Between(Frame(op.transform_item_1),scales[child],Frame(op.transform_item_2),scales[owner]);
+            ((AssemblyObj)Part(owner)).Children.Add(new(Part(child),frame));
+        }
+    }
+
+    // Some exporters share a vertex between disconnected fans of incident
+    // faces. A manifold PK solid needs one vertex per connected fan.
+    static bool Disconnected(FaceShellObj shell)
+    {
+        Dictionary<VertexObj,List<HashSet<EdgeObj>>> fans=[];
+        foreach(var face in shell.Faces!)
+        foreach(var loop in face.Loops!.OfType<EdgeLoopObj>())
+        {
+            var fins=loop.Fins!;
+            var previous=fins[^1].Edge!;
+            foreach(var fin in fins)
+            {
+                var edge=fin.Edge!;
+                var vertex=(fin.Orientation?edge.Start:edge.End)!;
+                if (previous.Start!=vertex && previous.End!=vertex) throw new FormatException("Disconnected edge loop");
+                if (!fans.TryGetValue(vertex,out var sets)) fans[vertex]=sets=[];
+                var first=sets.Find(s=>s.Contains(previous));
+                var second=sets.Find(s=>s.Contains(edge));
+                if (first==null && second==null) sets.Add([previous,edge]);
+                else if (first==null) second!.Add(previous);
+                else if (second==null) first.Add(edge);
+                else if (first!=second) {first.UnionWith(second); sets.Remove(second);}
+                previous=edge;
+            }
+        }
+        return fans.Values.Any(sets=>sets.Count>1);
+    }
+
+    // A zero-thickness internal partition in a solid has two opposite
+    // planar faces with the same boundary. Only cancel exact pairs, using
+    // shared STEP vertices and matching directed curves, never a proximity weld.
+    static void CancelInternalPartitions(FaceShellObj shell)
+    {
+        var faces=shell.Faces!;
+        var removed=new HashSet<FaceObj>();
+        var replacements=new Dictionary<EdgeObj,EdgeObj>();
+        static bool Same(EdgeObj a,EdgeObj b) =>
+            a.Start==b.Start && a.End==b.End && a.Sense==b.Sense &&
+            (a.Curve is LineObj && b.Curve is LineObj ||
+             a.Curve is CircleObj x && b.Curve is CircleObj y && x.Radius==y.Radius &&
+             x.BasisSet.Location.Equals(y.BasisSet.Location) && x.BasisSet.Axis.Equals(y.BasisSet.Axis));
+        var candidates=faces.Where(f=>f.Surf is PlaneObj && f.Loops is [EdgeLoopObj]);
+        static FinObj[] Fins(FaceObj f)=>((EdgeLoopObj)f.Loops![0]).Fins!;
+        foreach(var pair in candidates.GroupBy(f=>string.Join(",",Fins(f).Select(x=>x.Edge!.Start!.ImpId.Id).Order())))
+        {
+            if(pair.Count()!=2) continue;
+            var a=pair.First();
+            var b=pair.Last();
+            var p=((PlaneObj)a.Surf!).BasisSet;
+            var q=((PlaneObj)b.Surf!).BasisSet;
+            if (a.Sence==b.Sence || !p.Axis.Equals(q.Axis)) continue;
+            var left=Fins(a);
+            var right=Fins(b);
+            var matches=left.Select(x=>right.SingleOrDefault(y=>x.Orientation!=y.Orientation && Same(x.Edge!,y.Edge!))).ToArray();
+            if (matches.Any(x=>x==null) || matches.Distinct().Count()!=left.Length) continue;
+            removed.Add(a);
+            removed.Add(b);
+            for(int i=0;i<left.Length;i++)
+            {
+                var x=left[i].Edge!;
+                var y=matches[i]!.Edge!;
+                if(x==y) continue;
+                if (x.ImpId.Id<y.ImpId.Id) replacements[y]=x;
+                else replacements[x]=y;
+            }
+        }
+        if (removed.Count==0) return;
+        shell.Faces=faces.Where(f=>!removed.Contains(f)).ToArray();
+        foreach(var f in shell.Faces)
+        foreach(var l in f.Loops!.OfType<EdgeLoopObj>())
+        foreach(var fin in l.Fins!)
+            if (replacements.TryGetValue(fin.Edge!,out var other)) fin.Edge=other;
+        Console.WriteLine($"Cancelled {removed.Count} coincident opposite internal faces, joined {replacements.Count} edges");
     }
 
     MidMgr Build(E[] rows)
     {
         Dictionary<int,Unit> units=new();
+        Dictionary<int,List<IBodyObj>> bodies=[];
         foreach (var rep in rows.OfVisitor<Shape_representationVisitor>())
         {
             var unit=Units(rep.context_of_items);
@@ -167,6 +294,7 @@ public sealed class Step2Mid
             if (e.TryAs<Manifold_solid_brepVisitor>(out var b))
             {
                 var outer=Shell(b.outer,true);
+                if (Disconnected(outer)) CancelInternalPartitions(outer);
                 List<FaceShellObj> shells=[outer];
                 var solid=new SolidRegionObj();
                 List<IRegionObj> regions=[new VoidRegionObj {Shells=[new FaceShellObj {Closed=true,Oriented=false,Faces=outer.Faces}]},solid];
@@ -175,14 +303,16 @@ public sealed class Step2Mid
                     {
                         var v=x.As<Oriented_closed_shellVisitor>();
                         var inner=Shell(v.closed_shell_element,true);
-                        inner.Oriented=v.orientation;
+                        if (v.orientation) throw new FormatException("Expected reversed void shell");
                         shells.Add(inner);
-                        regions.Add(new BoundVoidRegionObj { Shells=[new FaceShellObj {Closed=true, Oriented=!v.orientation,Faces=inner.Faces}] });
+                        regions.Add(new BoundVoidRegionObj { Shells=[new FaceShellObj {Closed=true, Oriented=false,Faces=inner.Faces}] });
                     }
                 solid.Shells=shells.ToArray();
                 var body=mid.GetOrCreateMidObj<SolidBodyObj>(e.LineId);
                 body.Regions=regions.ToArray();
                 body.Unit=units[e.LineId];
+                if (!bodies.ContainsKey(e.LineId)) bodies[e.LineId]=[];
+                bodies[e.LineId].Add(body);
             }
             if (e.TryAs<Shell_based_surface_modelVisitor>(out var sheet))
                 foreach (var boundary in sheet.sbsm_boundary.Span)
@@ -190,9 +320,12 @@ public sealed class Step2Mid
                     var body=mid.GetOrCreateMidObj<SheetBodyObj>(boundary.Entity.LineId);
                     body.Regions=[new VoidRegionObj {Shells=[Shell(boundary.Entity,false)]}];
                     body.Unit=units[e.LineId];
+                if (!bodies.ContainsKey(e.LineId)) bodies[e.LineId]=[];
+                bodies[e.LineId].Add(body);
                 }
         }
         if (!mid.GetMidObjs<IBodyObj>().Any()) throw new NotSupportedException("No B-rep or sheet");
+        Assemblies(rows,bodies);
         return mid;
     }
 }

@@ -5,6 +5,7 @@ namespace PKToy.Exchange;
 
 public unsafe sealed class FromKernel
 {
+    double uncertainty;
     readonly MidMgr mid=new();
     readonly Dictionary<int,VertexObj> vertices=[];
     readonly Dictionary<int,EdgeObj> edges=[];
@@ -103,7 +104,7 @@ public unsafe sealed class FromKernel
                 Check(PK_BSURF_ask(tag,&b));
                 try
                 {
-                    if (b.is_u_periodic || b.is_v_periodic) throw new NotSupportedException("Periodic PK spline surface");
+
                     var result=new SplineSurface { Columns=b.n_v_vertices,
                         U=Knot(b.u_degree,b.n_u_knots,b.u_knot,b.u_knot_mult,b.is_u_closed),
                         V=Knot(b.v_degree,b.n_v_knots,b.v_knot,b.v_knot_mult,b.is_v_closed) };
@@ -123,6 +124,9 @@ public unsafe sealed class FromKernel
     VertexObj Vertex(int tag)
     {
         if (vertices.TryGetValue(tag,out var v)) return v;
+        double tolerance;
+        Check(PK_VERTEX_ask_precision(tag,&tolerance));
+        uncertainty=Math.Max(uncertainty,tolerance);
         int point;
         PK_POINT_sf_t p;
         Check(PK_VERTEX_ask_point(tag,&point));
@@ -140,9 +144,36 @@ public unsafe sealed class FromKernel
         {
             int* ends=stackalloc int[2];
             Check(PK_EDGE_ask_vertices(edge,ends));
+            double precision;
+            Check(PK_EDGE_ask_precision(edge,&precision));
+            uncertainty=Math.Max(uncertainty,precision);
+            bool temporary=false;
             int curve;
             PK_LOGICAL_t sense;
             Check(PK_EDGE_ask_oriented_curve(edge,&curve,&sense));
+            if (curve==0)
+            {
+                int kind; PK_INTERVAL_t range; PK_VECTOR_t* points=stackalloc PK_VECTOR_t[2];
+                Check(PK_EDGE_ask_geometry_nmnl(edge,true,&curve,&kind,points,&range,&sense));
+                if (curve==0)
+                {
+                    Check(PK_FIN_ask_geometry(tag,true,&curve,&kind,points,&range,&sense));
+                    if (curve==0) throw new NotSupportedException($"No fin geometry at edge {edge}");
+                    int status,fit,continuity;
+                    double deviation;
+                    PK_CURVE_make_bcurve_o_t options=new(){tolerance=precision/10};
+                    Check(PK_CURVE_make_bcurve_2(curve,range,&options,&status,&fit,&deviation,&continuity));
+                    if (status!=PK_CURVE_make_bcurve_exact_c && (status!=PK_CURVE_make_bcurve_approx_c || deviation>options.tolerance))
+                        throw new InvalidDataException($"Fin fit status {status} deviation {deviation}");
+                    Console.WriteLine($"Fin fit {status} deviation {deviation} edge precision {precision}");
+                    curve=fit;
+                    temporary=true;
+                    if (!positive) sense=!sense;
+                }
+
+            }
+            try
+            {
             e=edges[edge]=new(){Sense=sense,Curve=Curve(curve)};
             if (ends[0]==0 && ends[1]==0)
             {
@@ -151,6 +182,8 @@ public unsafe sealed class FromKernel
                 e.Start=e.End=new(){Point=new(){Position=Point(p)}};
             }
             else { e.Start=Vertex(ends[0]); e.End=Vertex(ends[1]); }
+            }
+            finally { if (temporary) Check(PK_ENTITY_delete(1,&curve)); }
         }
         return new(){Edge=e,Orientation=positive};
     }
@@ -172,26 +205,79 @@ public unsafe sealed class FromKernel
 
     IBodyObj Body(int tag)
     {
+        uncertainty=0;
         int type;
         Check(PK_BODY_ask_type(tag,&type));
         if (type==PK_BODY_type_sheet_c)
         {
             var sheet=mid.GetOrCreateMidObj<SheetBodyObj>(tag);
             sheet.Regions=[new VoidRegionObj {Shells=[new FaceShellObj {Faces=Tags(tag,&PK_BODY_ask_faces).Select(Face).ToArray()}]}];
+            sheet.Unit=new(){Tolerance=uncertainty,HasUncertainty=true};
             return sheet;
         }
         if (type!=PK_BODY_type_solid_c) throw new NotSupportedException($"PK body type {type}");
         var solid=mid.GetOrCreateMidObj<SolidBodyObj>(tag);
         var regions=Tags(tag,&PK_BODY_ask_regions);
-        if (regions.Length!=2) throw new NotSupportedException("Multiple solid or void regions");
-        solid.Regions=[new SolidRegionObj {Shells=[new FaceShellObj {Closed=true,Faces=Tags(tag,&PK_BODY_ask_faces).Select(Face).ToArray()}]}];
+        List<FaceShellObj> shells=[];
+        int solids=0;
+        foreach(int region in regions)
+        {
+            PK_LOGICAL_t material;
+            Check(PK_REGION_is_solid(region,&material));
+            if (!material) continue;
+            solids++;
+            foreach(int shell in Tags(region,&PK_REGION_ask_shells))
+            {
+                int sign;
+                Check(PK_SHELL_find_sign(shell,&sign));
+                using PKScopeArray<int> faces=new();
+                using PKScopeArray<PK_LOGICAL_t> senses=new();
+                Check(PK_SHELL_ask_oriented_faces(shell,&faces.size,&faces.data,&senses.data));
+                var result=new FaceShellObj{Closed=true,Oriented=sign==PK_SHELL_sign_positive_c,
+                    Faces=faces.Span.ToArray().Select(Face).ToArray()};
+                shells.Add(result);
+            }
+        }
+        if (solids!=1 || shells.Count(x=>x.Oriented)!=1) throw new NotSupportedException("Multiple solid regions");
+        solid.Regions=[new SolidRegionObj {Shells=shells.OrderByDescending(x=>x.Oriented).ToArray()}];
+        solid.Unit=new(){Tolerance=uncertainty,HasUncertainty=true};
         return solid;
+    }
+
+    IMidObj Part(int tag)
+    {
+        if (mid.ContainsMidObj(tag)) return mid.GetMidObjByImp<IMidObj>(tag);
+        if (Class(tag)==PK_CLASS_body) return Body(tag);
+        if (Class(tag)!=PK_CLASS_assembly) throw new ArgumentException($"Expected PK part {tag}");
+        var assembly=mid.GetOrCreateMidObj<AssemblyObj>(tag);
+        foreach(var instance in Tags(tag,&PK_ASSEMBLY_ask_instances))
+        {
+            PK_INSTANCE_sf_t sf;
+            Check(PK_INSTANCE_ask(instance,&sf));
+            var placement=Placement.Identity;
+            if (sf.transf!=0)
+            {
+                PK_TRANSF_sf_t m;
+                Check(PK_TRANSF_ask(sf.transf,&m));
+                placement.RefDir=new(m.matrixI0J0,m.matrixI1J0,m.matrixI2J0);
+                placement.Axis=new(m.matrixI0J2,m.matrixI1J2,m.matrixI2J2);
+                placement.Location=new(m.matrixI0J3,m.matrixI1J3,m.matrixI2J3);
+                var y=Placement.Y(placement);
+                static double Norm(Vector3D v)=>v.X*v.X+v.Y*v.Y+v.Z*v.Z;
+                if (Math.Abs(Norm(placement.RefDir)-1)+Math.Abs(Norm(placement.Axis)-1)+
+                    Math.Abs(Norm(y)-1)+Math.Abs(y.X-m.matrixI0J1)+Math.Abs(y.Y-m.matrixI1J1)+
+                    Math.Abs(y.Z-m.matrixI2J1)+Math.Abs(m.matrixI3J3-1)>1e-10)
+                    throw new NotSupportedException("Non-rigid PK instance");
+            }
+            assembly.Children.Add(new(Part(sf.part),placement));
+        }
+        return assembly;
     }
 
     public static MidMgr Extract(params int[] parts)
     {
         var reader=new FromKernel();
-        foreach (var part in parts) reader.Body(part);
+        foreach (var part in parts) reader.Part(part);
         return reader.mid;
     }
 }

@@ -74,7 +74,7 @@ unsafe class MidGeom2PKTool
                 {
                     PK_BSURF_sf_t sf=new(u.Degree,v.Degree,spline.Poles.Length/surface.Columns,surface.Columns,
                         dim,Flag(dim==4),poles,PK_BSURF_form_unset_c, u.Values.Length,v.Values.Length,
-                        mu,mv,ku,kv,PK_knot_unset_c,PK_knot_unset_c,0,0,Flag(u.Closed),Flag(v.Closed),
+                        mu,mv,ku,kv,PK_knot_unset_c,PK_knot_unset_c,Flag(u.Closed),Flag(v.Closed),Flag(u.Closed),Flag(v.Closed),
                         PK_self_intersect_unset_c,PK_convexity_unset_c);
                     Kernel.Check(PK_BSURF_create(&sf,&tag));
                 }
