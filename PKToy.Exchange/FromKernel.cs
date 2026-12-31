@@ -1,0 +1,197 @@
+using Exchange.Midlayer;
+using static PKToy.Exchange.Kernel;
+
+namespace PKToy.Exchange;
+
+public unsafe sealed class FromKernel
+{
+    readonly MidMgr mid=new();
+    readonly Dictionary<int,VertexObj> vertices=[];
+    readonly Dictionary<int,EdgeObj> edges=[];
+
+    internal static int[] Tags(int tag,delegate* managed<int,int*,int**,int> ask)
+    {
+        using PKScopeArray<int> a=new();
+        Check(ask(tag,&a.size,&a.data));
+        return a.Span.ToArray();
+    }
+
+    static int Class(int tag)
+    {
+        int kind;
+        Check(PK_ENTITY_ask_class(tag,&kind));
+        return kind;
+    }
+
+    static Vector3D Point(PK_VECTOR_t p)=>new(p.coord[0],p.coord[1],p.coord[2]);
+    static Vector3D Dir(PK_VECTOR1_t p)=>new(p.coord[0],p.coord[1],p.coord[2]);
+    static Axis3D Frame(PK_AXIS2_sf_t a)=>new(){ Location=Point(a.location), Axis=Dir(a.axis), RefDir=Dir(a.ref_direction) };
+
+    static Knots Knot(int degree,int n,double* values,int* mult,bool closed)
+        =>new(degree,new Span<double>(values,n).ToArray(),new Span<int>(mult,n).ToArray(),closed);
+
+    static void Grid(Spline s,int n,int dim,double* data)
+    {
+        if (dim!=3 && dim!=4) throw new NotSupportedException($"Vertex dimension {dim}");
+        s.Poles=new Vector3D[n];
+        if (dim==4) s.Weights=new double[n];
+        for (int i=0;i<n;i++,data+=dim)
+        {
+            double w=1;
+            if (dim==4) s.Weights![i]=w=data[3];
+            s.Poles[i]=new(data[0]/w,data[1]/w,data[2]/w);
+        }
+    }
+
+    static ICurveObj Curve(int tag)
+    {
+        switch(Class(tag))
+        {
+            case PK_CLASS_line:
+                PK_LINE_sf_t l;
+                Check(PK_LINE_ask(tag,&l));
+                return new LineObj {BasisSet=new(){Location=Point(l.basis_set.location),Axis=Dir(l.basis_set.axis)}};
+            case PK_CLASS_circle:
+                PK_CIRCLE_sf_t c;
+                Check(PK_CIRCLE_ask(tag,&c));
+                return new CircleObj {BasisSet=Frame(c.basis_set),Radius=c.radius};
+            case PK_CLASS_ellipse:
+                PK_ELLIPSE_sf_t e;
+                Check(PK_ELLIPSE_ask(tag,&e));
+                return new EllipseObj {Frame=Frame(e.basis_set),Major=e.R1,Minor=e.R2};
+            case PK_CLASS_bcurve:
+                PK_BCURVE_sf_t b;
+                Check(PK_BCURVE_ask(tag,&b));
+                try
+                {
+                    if (b.is_periodic) throw new NotSupportedException("Periodic PK spline curve");
+                    var result=new SplineCurve { U=Knot(b.degree,b.n_knots,b.knot,b.knot_mult,b.is_closed) };
+                    Grid(result,b.n_vertices,b.vertex_dim,b.vertex);
+                    return result;
+                }
+                finally { PK_MEMORY_free(b.vertex); PK_MEMORY_free(b.knot); PK_MEMORY_free(b.knot_mult); }
+            default: throw new NotSupportedException($"PK curve class {Class(tag)}");
+        }
+    }
+
+    static ISurfaceObj Surface(int tag)
+    {
+        switch(Class(tag))
+        {
+            case PK_CLASS_plane:
+                PK_PLANE_sf_t p;
+                Check(PK_PLANE_ask(tag,&p));
+                return new PlaneObj {BasisSet=Frame(p.basis_set)};
+            case PK_CLASS_cyl:
+                PK_CYL_sf_t c;
+                Check(PK_CYL_ask(tag,&c));
+                return new CylinderObj {Frame=Frame(c.basis_set),Radius=c.radius};
+            case PK_CLASS_cone:
+                PK_CONE_sf_t k;
+                Check(PK_CONE_ask(tag,&k));
+                return new ConeSurfObj {BasisSet=Frame(k.basis_set),Radius=k.radius,SemiAngle=k.semi_angle};
+            case PK_CLASS_sphere:
+                PK_SPHERE_sf_t s;
+                Check(PK_SPHERE_ask(tag,&s));
+                return new SphereObj {Frame=Frame(s.basis_set),Radius=s.radius};
+            case PK_CLASS_torus:
+                PK_TORUS_sf_t t;
+                Check(PK_TORUS_ask(tag,&t));
+                return new TorusObj {Frame=Frame(t.basis_set),Major=t.major_radius,Minor=t.minor_radius};
+            case PK_CLASS_bsurf:
+                PK_BSURF_sf_t b;
+                Check(PK_BSURF_ask(tag,&b));
+                try
+                {
+                    if (b.is_u_periodic || b.is_v_periodic) throw new NotSupportedException("Periodic PK spline surface");
+                    var result=new SplineSurface { Columns=b.n_v_vertices,
+                        U=Knot(b.u_degree,b.n_u_knots,b.u_knot,b.u_knot_mult,b.is_u_closed),
+                        V=Knot(b.v_degree,b.n_v_knots,b.v_knot,b.v_knot_mult,b.is_v_closed) };
+                    Grid(result,checked(b.n_u_vertices*b.n_v_vertices),b.vertex_dim,b.vertex);
+                    return result;
+                }
+                finally
+                {
+                    PK_MEMORY_free(b.vertex);
+                    PK_MEMORY_free(b.u_knot); PK_MEMORY_free(b.u_knot_mult);
+                    PK_MEMORY_free(b.v_knot); PK_MEMORY_free(b.v_knot_mult);
+                }
+            default: throw new NotSupportedException($"PK surface class {Class(tag)}");
+        }
+    }
+
+    VertexObj Vertex(int tag)
+    {
+        if (vertices.TryGetValue(tag,out var v)) return v;
+        int point;
+        PK_POINT_sf_t p;
+        Check(PK_VERTEX_ask_point(tag,&point));
+        Check(PK_POINT_ask(point,&p));
+        return vertices[tag]=new(){Point=new(){Position=Point(p.position)}};
+    }
+
+    FinObj Fin(int tag)
+    {
+        int edge;
+        PK_LOGICAL_t positive;
+        Check(PK_FIN_ask_edge(tag,&edge));
+        Check(PK_FIN_is_positive(tag,&positive));
+        if (!edges.TryGetValue(edge,out var e))
+        {
+            int* ends=stackalloc int[2];
+            Check(PK_EDGE_ask_vertices(edge,ends));
+            int curve;
+            PK_LOGICAL_t sense;
+            Check(PK_EDGE_ask_oriented_curve(edge,&curve,&sense));
+            e=edges[edge]=new(){Sense=sense,Curve=Curve(curve)};
+            if (ends[0]==0 && ends[1]==0)
+            {
+                PK_VECTOR_t p;
+                Check(PK_CURVE_eval(curve,0,0,&p));
+                e.Start=e.End=new(){Point=new(){Position=Point(p)}};
+            }
+            else { e.Start=Vertex(ends[0]); e.End=Vertex(ends[1]); }
+        }
+        return new(){Edge=e,Orientation=positive};
+    }
+
+    ILoopObj Loop(int tag)
+    {
+        var fins=Tags(tag,&PK_LOOP_ask_fins);
+        if (fins.Length==0) return new VertexLoopObj {Vertex=Vertex(Tags(tag,&PK_LOOP_ask_vertices).Single())};
+        return new EdgeLoopObj {Fins=fins.Select(Fin).ToArray()};
+    }
+
+    FaceObj Face(int tag)
+    {
+        int surf;
+        PK_LOGICAL_t orientation;
+        Check(PK_FACE_ask_oriented_surf(tag,&surf,&orientation));
+        return new(){Surf=Surface(surf),Sence=orientation,Loops=Tags(tag,&PK_FACE_ask_loops).Select(Loop).ToArray()};
+    }
+
+    IBodyObj Body(int tag)
+    {
+        int type;
+        Check(PK_BODY_ask_type(tag,&type));
+        if (type==PK_BODY_type_sheet_c)
+        {
+            var sheet=mid.GetOrCreateMidObj<SheetBodyObj>(tag);
+            sheet.Regions=[new VoidRegionObj {Shells=[new FaceShellObj {Faces=Tags(tag,&PK_BODY_ask_faces).Select(Face).ToArray()}]}];
+            return sheet;
+        }
+        if (type!=PK_BODY_type_solid_c) throw new NotSupportedException($"PK body type {type}");
+        var solid=mid.GetOrCreateMidObj<SolidBodyObj>(tag);
+        var regions=Tags(tag,&PK_BODY_ask_regions);
+        if (regions.Length!=2) throw new NotSupportedException("Multiple solid or void regions");
+        solid.Regions=[new SolidRegionObj {Shells=[new FaceShellObj {Closed=true,Faces=Tags(tag,&PK_BODY_ask_faces).Select(Face).ToArray()}]}];
+        return solid;
+    }
+
+    public static MidMgr Extract(params int[] parts)
+    {
+        var reader=new FromKernel();
+        foreach (var part in parts) reader.Body(part);
+        return reader.mid;
+    }
+}
