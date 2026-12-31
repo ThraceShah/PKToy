@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ArenaRoot Condition="'$(ArenaRoot)' == ''">$(MSBuildThisFileDirectory)../../../StepCodeDotNet/arena</ArenaRoot>
+    <SchemaRoot Condition="'$(SchemaRoot)' == ''">$(HOME)/.cache/stepcode-coverage</SchemaRoot>
+    <SchemaPath>$(SchemaRoot)/$(ExpressFile)</SchemaPath>
+    <Generator>$(ArenaRoot)/Exp2CSharp.Arena/bin/$(Configuration)/net10.0/Exp2CSharp.Arena.dll</Generator>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(ArenaRoot)/StepCodeDotNet.Arena.Base/StepCodeDotNet.Arena.Base.csproj" />
+    <ProjectReference Include="$(ArenaRoot)/Exp2CSharp.Arena/Exp2CSharp.Arena.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <Target Name="GenerateSchema" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences"
+          Inputs="$(SchemaPath);$(Generator);$(MSBuildProjectFullPath)" Outputs="$(IntermediateOutputPath)Schema.g.cs">
+    <GetFileHash Files="$(SchemaPath)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="ActualHash" />
+    </GetFileHash>
+    <Error Condition="'$(ActualHash)' != '$(ExpressHash)'" Text="Unexpected EXPRESS schema $(SchemaPath)" />
+    <Exec Command="dotnet &quot;$(Generator)&quot; &quot;$(SchemaPath)&quot; &quot;$(IntermediateOutputPath)Schema.g.cs&quot;" />
+  </Target>
+  <Target Name="IncludeSchema" BeforeTargets="CoreCompile" DependsOnTargets="GenerateSchema">
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)Schema.g.cs" /></ItemGroup>
+  </Target>
+</Project>

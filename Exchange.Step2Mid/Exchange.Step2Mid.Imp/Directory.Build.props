@@ -1,0 +1,1 @@
+<Project><Import Project="../../Directory.Build.props" /><PropertyGroup><BaseIntermediateOutputPath>obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath><DefaultItemExcludes>$(DefaultItemExcludes);obj/**</DefaultItemExcludes></PropertyGroup></Project>

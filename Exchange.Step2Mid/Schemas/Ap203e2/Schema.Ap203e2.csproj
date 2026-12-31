@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ExpressFile>ap203e2_mim_lf.exp</ExpressFile>
+    <ExpressHash>c68dd02200e2f4213e311553a4f6295effd168209de1fdc4e8003ce4c9ddd088</ExpressHash>
+  </PropertyGroup>
+  <Import Project="../Schema.targets" />
+</Project>

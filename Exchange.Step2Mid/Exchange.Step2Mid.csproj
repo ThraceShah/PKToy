@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <Compile Remove="Exchange.Step2Mid.Imp\**" />
+    <Compile Remove="Schemas/**" />
     <EmbeddedResource Remove="Exchange.Step2Mid.Imp\**" />
     <None Remove="Exchange.Step2Mid.Imp\**" />
   </ItemGroup>
@@ -11,6 +12,7 @@
     <ProjectReference Include="Exchange.Step2Mid.Imp\Exchange.Step2Mid.Ap203.csproj" />
     <ProjectReference Include="Exchange.Step2Mid.Imp\Exchange.Step2Mid.Ap203e2.csproj" />
     <ProjectReference Include="Exchange.Step2Mid.Imp\Exchange.Step2Mid.Ap214e3.csproj" />
+    <ProjectReference Include="Exchange.Step2Mid.Imp\Exchange.Step2Mid.Ap242.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

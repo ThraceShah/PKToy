@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants>AP242</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Exchange.Midlayer/Exchange.Midlayer.csproj" />
+    <ProjectReference Include="../Schemas/Ap242/Schema.Ap242.csproj" />
+  </ItemGroup>
+</Project>

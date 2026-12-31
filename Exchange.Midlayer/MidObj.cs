@@ -333,3 +333,42 @@ public class AcornBodyObj : IBodyObj
 
 }
 
+
+public abstract class Geometry : IGeoObj
+{
+    ImpId IMidObj.ImpId { get; set; }
+    ExpId IMidObj.ExpId { get; set; }
+}
+public sealed class EllipseObj : Geometry, ICurveObj
+{
+    public Axis3D Frame;
+    public double Major, Minor;
+}
+public sealed class CylinderObj : Geometry, ISurfaceObj
+{
+    public Axis3D Frame;
+    public double Radius;
+}
+public sealed class SphereObj : Geometry, ISurfaceObj
+{
+    public Axis3D Frame;
+    public double Radius;
+}
+public sealed class TorusObj : Geometry, ISurfaceObj
+{
+    public Axis3D Frame;
+    public double Major, Minor;
+}
+public record Knots(int Degree, double[] Values, int[] Multiplicities, bool Closed);
+public abstract class Spline : Geometry
+{
+    public Knots U = null!;
+    public Vector3D[] Poles = [];
+    public double[]? Weights;
+}
+public sealed class SplineCurve : Spline, ICurveObj;
+public sealed class SplineSurface : Spline, ISurfaceObj
+{
+    public Knots V = null!;
+    public int Columns;
+}

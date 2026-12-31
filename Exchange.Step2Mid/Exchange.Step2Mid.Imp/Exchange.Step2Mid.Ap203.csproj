@@ -1,16 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="../../Exchange.Midlayer/Exchange.Midlayer.csproj" />
-    <Reference Include="../../lib/StepCodeDotNet.Gen.config_control_design.dll" />
-    <Reference Include="../../lib/StepCodeDotNet.Base.dll" />
-  </ItemGroup>
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <DefineConstants>AP_VERSION_203</DefineConstants>
+    <DefineConstants>AP203E1</DefineConstants>
   </PropertyGroup>
-
+  <ItemGroup>
+    <ProjectReference Include="../../Exchange.Midlayer/Exchange.Midlayer.csproj" />
+    <ProjectReference Include="../Schemas/Ap203/Schema.Ap203.csproj" />
+  </ItemGroup>
 </Project>
