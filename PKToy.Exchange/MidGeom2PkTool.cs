@@ -17,14 +17,82 @@ unsafe class MidGeom2PKTool
         PlaneObj midPlane => MidPlane2PK(midPlane),
         CircleObj midPlane => MidCircle2PK(midPlane),
         ConeSurfObj midPlane => MidCone2PK(midPlane),
-        _ => throw new NotSupportedException($"Unsupported MidGeom type: {midGeom.GetType().Name}")
+        Spline spline => CreateSpline(spline),
+        _ => Analytic(midGeom)
     };
 
+    private int Analytic(IGeoObj obj)
+    {
+        double s=Unit.LengthFactor;
+        int tag;
+        switch (obj)
+        {
+            case CylinderObj c:
+                PK_CYL_sf_t cyl=new(CastWithUnit(c.Frame),c.Radius*s);
+                Kernel.Check(PK_CYL_create(&cyl,&tag)); break;
+            case SphereObj b:
+                PK_SPHERE_sf_t sphere=new(CastWithUnit(b.Frame),b.Radius*s);
+                Kernel.Check(PK_SPHERE_create(&sphere,&tag)); break;
+            case TorusObj t:
+                PK_TORUS_sf_t torus=new(CastWithUnit(t.Frame),t.Major*s,t.Minor*s);
+                Kernel.Check(PK_TORUS_create(&torus,&tag)); break;
+            case EllipseObj e:
+                PK_ELLIPSE_sf_t ellipse=new(CastWithUnit(e.Frame),e.Major*s,e.Minor*s);
+                Kernel.Check(PK_ELLIPSE_create(&ellipse,&tag)); break;
+            default: throw new NotSupportedException(obj.GetType().Name);
+        }
+        return tag;
+    }
+
+    private int CreateSpline(Spline spline)
+    {
+        int dim=spline.Weights==null ? 3 : 4;
+        var data=new double[spline.Poles.Length*dim];
+        for (int i=0;i<spline.Poles.Length;i++)
+        {
+            var p=spline.Poles[i];
+            double w=spline.Weights?[i]??1, s=Unit.LengthFactor*w;
+            data[i*dim]=p.X*s;
+            data[i*dim+1]=p.Y*s;
+            data[i*dim+2]=p.Z*s;
+            if (dim==4) data[i*dim+3]=w;
+        }
+        static PK_LOGICAL_t Flag(bool b)=> b ? PK_LOGICAL_true : PK_LOGICAL_false;
+        int tag;
+        var u=spline.U;
+        fixed(double* poles=data, ku=u.Values)
+        fixed(int* mu=u.Multiplicities)
+        {
+            if (u.Values.Length!=u.Multiplicities.Length) throw new FormatException("U knot count");
+            if (spline is SplineSurface surface)
+            {
+                var v=surface.V;
+                if (v.Values.Length!=v.Multiplicities.Length || spline.Poles.Length%surface.Columns!=0)
+                    throw new FormatException("Surface grid or V knot count");
+                fixed(double* kv=v.Values)
+                fixed(int* mv=v.Multiplicities)
+                {
+                    PK_BSURF_sf_t sf=new(u.Degree,v.Degree,spline.Poles.Length/surface.Columns,surface.Columns,
+                        dim,Flag(dim==4),poles,PK_BSURF_form_unset_c, u.Values.Length,v.Values.Length,
+                        mu,mv,ku,kv,PK_knot_unset_c,PK_knot_unset_c,0,0,Flag(u.Closed),Flag(v.Closed),
+                        PK_self_intersect_unset_c,PK_convexity_unset_c);
+                    Kernel.Check(PK_BSURF_create(&sf,&tag));
+                }
+            }
+            else
+            {
+                PK_BCURVE_sf_t sf=new(u.Degree,spline.Poles.Length,dim,Flag(dim==4),poles,PK_BCURVE_form_unset_c,
+                    u.Values.Length,mu,ku,PK_knot_unset_c,0,Flag(u.Closed),PK_self_intersect_unset_c);
+                Kernel.Check(PK_BCURVE_create(&sf,&tag));
+            }
+        }
+        return tag;
+    }
     private PK_GEOM_t MidPoint2PK(PointObj midPoint)
     {
         var point = CastWithUnit<Vector3D, PK_POINT_sf_t>(midPoint.Position);
         PK_POINT_t tag;
-        PK_POINT_create(&point, &tag);
+        Kernel.Check(PK_POINT_create(&point, &tag));
         // Console.WriteLine($"MidPoint2PK->#{midPoint.ImpId}: ({point.position.coord[0]},{point.position.coord[1]},{point.position.coord[2]})");
         return tag;
     }
@@ -36,7 +104,7 @@ unsafe class MidGeom2PKTool
         // Console.Write($"MidLine2PK->#{midLine.ImpId}: ({line.basis_set.location.coord[0]},{line.basis_set.location.coord[1]},{line.basis_set.location.coord[2]})");
         // Console.WriteLine($"-({line.basis_set.axis.coord[0]},{line.basis_set.axis.coord[1]},{line.basis_set.axis.coord[2]})");
         PK_LINE_t tag;
-        PK_LINE_create(&line, &tag);
+        Kernel.Check(PK_LINE_create(&line, &tag));
         return tag;
     }
     private PK_GEOM_t MidCircle2PK(CircleObj midGeom)
@@ -45,7 +113,7 @@ unsafe class MidGeom2PKTool
         circle.basis_set = CastWithUnit(midGeom.BasisSet);
         circle.radius = midGeom.Radius * Unit.LengthFactor;
         PK_CIRCLE_t tag;
-        PK_CIRCLE_create(&circle, &tag);
+        Kernel.Check(PK_CIRCLE_create(&circle, &tag));
         return tag;
     }
 
@@ -58,7 +126,7 @@ unsafe class MidGeom2PKTool
         // Console.Write($"-({plane.basis_set.axis.coord[0]},{plane.basis_set.axis.coord[1]},{plane.basis_set.axis.coord[2]})");
         // Console.WriteLine($"-({plane.basis_set.ref_direction.coord[0]},{plane.basis_set.ref_direction.coord[1]},{plane.basis_set.ref_direction.coord[2]})");
         PK_PLANE_t tag;
-        PK_PLANE_create(&plane, &tag);
+        Kernel.Check(PK_PLANE_create(&plane, &tag));
         return tag;
     }
 
@@ -69,7 +137,7 @@ unsafe class MidGeom2PKTool
         cone.radius = midGeom.Radius * Unit.LengthFactor;
         cone.semi_angle = midGeom.SemiAngle * Unit.RadianFactor;
         PK_CONE_t tag;
-        PK_CONE_create(&cone, &tag);
+        Kernel.Check(PK_CONE_create(&cone, &tag));
         return tag;
     }
 

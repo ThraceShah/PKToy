@@ -16,18 +16,17 @@ public unsafe class Mid2PK
             return NULTAG;
         }
         PK_PARTITION_t curPartition;
-        PK_SESSION_ask_curr_partition(&curPartition);
+        Kernel.Check(PK_SESSION_ask_curr_partition(&curPartition));
         PK_PARTITION_t partition;
-        PK_PARTITION_create_empty(&partition);
-        PK_PARTITION_set_current(partition);
-        var builder = new KernelBodyBuilder(midMgr);
-        foreach (var midObj in midBodies)
+        Kernel.Check(PK_PARTITION_create_empty(&partition));
+        Kernel.Check(PK_PARTITION_set_current(partition));
+        try
         {
-            var pkBody = builder.Build(midObj);
-            Console.WriteLine($"MidBody #{midObj.ImpId} -> PKBody #{pkBody}");
+            var builder = new KernelBodyBuilder(midMgr);
+            foreach (var body in midBodies) builder.Build(body);
+            return partition;
         }
-        PK_PARTITION_set_current(curPartition);
-        return partition;
+        finally { Kernel.Check(PK_PARTITION_set_current(curPartition)); }
     }
 
     internal class KernelBodyBuilder(MidMgr midMgr)
@@ -54,10 +53,6 @@ public unsafe class Mid2PK
             }
             geom2PKTool.Unit = midBody.Unit;
             var body = BuildTopol(midBody);
-            if (body == NULTAG)
-            {
-                return body;
-            }
             ProcessTopolGeom(body);
             cleared = false;
             return body;
@@ -66,6 +61,7 @@ public unsafe class Mid2PK
         private void ProcessTopolGeom<TTopol, TGeom>(Dictionary<TTopol, TGeom> topoGeoMap,
         Action<UMList<PK_TOPOL_t>, UMList<PK_GEOM_t>, UMList<PK_LOGICAL_t>> attachFunc, Func<TTopol, bool> getSenseFunc) where TTopol : ITopolObj where TGeom : IGeoObj
         {
+            if (topoGeoMap.Count==0) return;
             using var pkTopolList = new UMList<PK_TOPOL_t>(topoGeoMap.Count);
             using var pkGeomList = new UMList<PK_GEOM_t>(topoGeoMap.Count);
             using var pkSenseList = new UMList<PK_LOGICAL_t>(topoGeoMap.Count);
@@ -73,11 +69,7 @@ public unsafe class Mid2PK
             {
                 var pkTopol = topoObj.ExpId;
                 var pkGeom = geom2PKTool.MidGeom2PK(geoObj);
-                if (pkGeom == NULTAG)
-                {
-                    Console.WriteLine($"Convert MidGeom #{geoObj.ImpId} to PK failed");
-                    continue;
-                }
+                if (pkGeom == NULTAG) throw new InvalidDataException("Missing geometry");
                 midMgr.SetObjExpId(topoObj, pkTopol);
                 pkTopolList.Add(pkTopol.Id);
                 pkGeomList.Add(pkGeom);
@@ -88,7 +80,7 @@ public unsafe class Mid2PK
 
         private static void VertexAttachPoints(UMList<PK_TOPOL_t> pkTopolList, UMList<PK_GEOM_t> pkGeomList, UMList<PK_LOGICAL_t> pkSenseList)
         {
-            PK_VERTEX_attach_points(pkTopolList.Count, (PK_VERTEX_t*)pkTopolList.Data, (PK_POINT_t*)pkGeomList.Data);
+            Kernel.Check(PK_VERTEX_attach_points(pkTopolList.Count, (PK_VERTEX_t*)pkTopolList.Data, (PK_POINT_t*)pkGeomList.Data));
         }
 
         private static void EdgeAttachCurves(UMList<PK_TOPOL_t> pkTopolList, UMList<PK_GEOM_t> pkGeomList, UMList<PK_LOGICAL_t> pkSenseList)
@@ -99,7 +91,7 @@ public unsafe class Mid2PK
                 senses = pkSenseList.Data
             };
             using var rt = new PKScopeData<PK_ENTITY_track_r_t>(&PK_ENTITY_track_r_f);
-            PK_EDGE_attach_curves_2(pkTopolList.Count, (PK_EDGE_t*)pkTopolList.Data, (PK_CURVE_t*)pkGeomList.Data, &op, &rt.data);
+            Kernel.Check(PK_EDGE_attach_curves_2(pkTopolList.Count, (PK_EDGE_t*)pkTopolList.Data, (PK_CURVE_t*)pkGeomList.Data, &op, &rt.data));
             if (rt.data.n_track_records > 0)
             {
                 Console.WriteLine($"Edge attach curves has {rt.data.n_track_records} records");
@@ -108,7 +100,7 @@ public unsafe class Mid2PK
 
         private static void FaceAttachSurfs(UMList<PK_TOPOL_t> pkTopolList, UMList<PK_GEOM_t> pkGeomList, UMList<PK_LOGICAL_t> pkSenseList)
         {
-            PK_FACE_attach_surfs(pkTopolList.Count, (PK_FACE_t*)pkTopolList.Data, (PK_SURF_t*)pkGeomList.Data, pkSenseList.Data);
+            Kernel.Check(PK_FACE_attach_surfs(pkTopolList.Count, (PK_FACE_t*)pkTopolList.Data, (PK_SURF_t*)pkGeomList.Data, pkSenseList.Data));
         }
 
 
@@ -117,51 +109,10 @@ public unsafe class Mid2PK
             ProcessTopolGeom(vertexPointMap, VertexAttachPoints, topoObj => true);
             ProcessTopolGeom(edgeCurveMap, EdgeAttachCurves, topoObj => topoObj.Sense);
             ProcessTopolGeom(faceSurfMap, FaceAttachSurfs, topoObj => topoObj.Sence);
-            PK_BODY_check_o_t bodyCheckOp = new();
-            using PKScopeArray<PK_check_fault_t> faults = new();
-            PK_BODY_check(pkBody, &bodyCheckOp, &faults.size, &faults.data);
-            if (faults.size > 0)
-            {
-                Console.WriteLine($"Check pk body #{pkBody} has {faults.size} faults");
-                for (var i = 0; i < faults.size; i++)
-                {
-                    PrintCheckFault(faults[i]);
-                    ProcessBodyCheckResult(faults[i]);
-                }
-            }
-            else
-            {
-                Console.WriteLine($"Check pk body #{pkBody} successfully");
-            }
-        }
-
-        private static void ProcessBadEdge(PK_check_fault_t fault)
-        {
-            PK_EDGE_repair_o_t op = new();
-            op.max_tolerance = 2e-5;
-            using var rt = new PKScopeData<PK_TOPOL_track_r_t>(&PK_TOPOL_track_r_f);
-            PK_EDGE_repair(1, (PK_EDGE_t*)&fault.entity_2, &op, &rt.data);
-            if (rt.data.n_track_records > 0)
-            {
-                Console.WriteLine($"Repair edge #{fault.entity_2} has {rt.data.n_track_records} records");
-            }
-        }
-
-        private static void ProcessBodyCheckResult(PK_check_fault_t fault)
-        {
-            switch (fault.state)
-            {
-                case PK_FACE_state_bad_edge_c:
-                {
-                    ProcessBadEdge(fault);
-                    break;
-                }
-                default:
-                    {
-                        Console.WriteLine($"Unimplemented check fault repair: {fault.state}");
-                        break;
-                    }
-            }
+            PK_BODY_check_o_t options=new();
+            using PKScopeArray<PK_check_fault_t> faults=new();
+            Kernel.Check(PK_BODY_check(pkBody,&options,&faults.size,&faults.data));
+            if (faults.size>0) throw new InvalidDataException($"PK_BODY_check {faults.size} faults, first state {faults[0].state}");
         }
 
         private PK_BODY_t BuildTopol(IBodyObj midBody)
@@ -204,14 +155,14 @@ public unsafe class Mid2PK
                     MatchTopolGeom(parentObj, mid2pkData.GeomChildren);
                 }
             }
-            PrintTopoTable(pkTopoClassList, pkParentList, pkChildList, pkSenceList);
             var nTopols = pkTopoClassList.Count;
             var nRelations = pkParentList.Count;
             using var r = new PKScopeData<PK_BODY_create_topology_2_r_t>(&PK_BODY_create_topology_2_r_f);
             PK_BODY_create_topology_2_o_t op = new(GetBodyType(midBody));
-            PK_BODY_create_topology_2(nTopols, pkTopoClassList.Data, nRelations, pkParentList.Data, pkChildList.Data, pkSenceList.Data, &op, &r.data);
+            Kernel.Check(PK_BODY_create_topology_2(nTopols, pkTopoClassList.Data, nRelations, pkParentList.Data, pkChildList.Data, pkSenceList.Data, &op, &r.data));
+            if (r.data.n_create_faults!=1 || r.data.create_faults[0].state!=PK_BODY_state_ok_c || r.data.n_topols!=nTopols || r.data.body==0)
+                throw new InvalidDataException($"Topology faults {r.data.n_create_faults}, first {(r.data.n_create_faults>0?r.data.create_faults[0].state:0)}");
             SetTopolTags(r.data.topols, r.data.n_topols);
-            PrintCreateTopolFaults(midBody, r.data);
             return r.data.body;
         }
 
@@ -285,63 +236,4 @@ public unsafe class Mid2PK
         _ => throw new NotImplementedException($"Unknown topo class: {topoObj.GetType()}")
     };
 
-    private static void PrintTopoTable(Span<PK_CLASS_t> pkTopoClassList, Span<int> pkParentList, Span<int> pkChildList, Span<PK_TOPOL_sense_t> pkSenceList)
-    {
-        Console.WriteLine($"topols count: {pkTopoClassList.Length}");
-        for (var i = 0; i < pkTopoClassList.Length; i++)
-        {
-            Console.Write($"[{i}] {pkTopoClassList[i]}: ");
-        }
-        Console.WriteLine();
-        Console.WriteLine($"relations count: {pkParentList.Length}");
-        PK_CLASS_t lastType = NULTAG;
-        for (var i = 0; i < pkParentList.Length; i++)
-        {
-            var pkParent = pkParentList[i];
-            var pkChild = pkChildList[i];
-            var pClass = pkTopoClassList[pkParent];
-            var cClass = pkTopoClassList[pkChild];
-            if (lastType != pClass)
-            {
-                Console.WriteLine();
-                lastType = pClass;
-            }
-            Console.WriteLine($"[{i}] {pkParent}:{pClass} - {pkChild}:{cClass}-> {pkSenceList[i]}");
-        }
-    }
-
-    private static void PrintCreateTopolFaults(IBodyObj midBody, PK_BODY_create_topology_2_r_t crt)
-    {
-        if (crt.n_create_faults == 0)
-        {
-            Console.WriteLine($"Create midbody #{midBody.ImpId} topology successfully, body tag: #{crt.body}");
-            return;
-        }
-        Console.WriteLine($"Create midbody #{midBody.ImpId} topology ,faults count: {crt.n_create_faults},body tag: {crt.body}");
-        for (var i = 0; i < crt.n_create_faults; i++)
-        {
-            var fault = crt.create_faults[i];
-            PrintCreateFault(fault);
-        }
-    }
-
-    private static void PrintCreateFault(PK_create_fault_t fault)
-    {
-        Console.Write($"state: {fault.state}, indices:[");
-        for (var i = 0; i < fault.n_indices; i++)
-        {
-            var index = fault.indices[i];
-            Console.Write($" {index},");
-        }
-        Console.WriteLine("]");
-    }
-
-    private static void PrintCheckFault(PK_check_fault_t fault)
-    {
-        var posStr = $"[{fault.position.coord[0]},{fault.position.coord[1]},{fault.position.coord[2]}]";
-        Console.WriteLine($"Check fault: {fault.state}, entity1:{fault.entity_1},entity2: {fault.entity_2}, postion{posStr}");
-    }
-
-
 }
-

@@ -159,7 +159,7 @@ static class Mid2PKTool
 
     private static Mid2PKData? GetMid2PKData(EdgeObj edgeObj)
     {
-        if (edgeObj.Start == edgeObj.End)
+        if (edgeObj.Start == edgeObj.End && edgeObj.Start==null)
         {
             return new([], edgeObj.Curve, []);
         }
